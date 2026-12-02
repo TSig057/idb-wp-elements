@@ -50,16 +50,42 @@ add_action( 'admin_enqueue_scripts', 'idb_wpe_admin_enqueue_generator' );
 /* -------------------------------------------------
    2. ประมวลผลการบันทึกการตั้งค่า
    ------------------------------------------------- */
+function idb_wpe_clear_update_cache() {
+    // เปลี่ยน cache version เพื่อให้ GitHub release cache key ใหม่
+    update_option( 'idb_wpe_update_cache_version', (string) time() );
+
+    // ล้าง WordPress update transient เพื่อให้ตรวจหาอัปเดตใหม่ทันที
+    delete_site_transient( 'update_plugins' );
+
+    if ( function_exists( 'wp_clean_plugins_cache' ) ) {
+        wp_clean_plugins_cache( false );
+    }
+}
+
 function idb_wpe_admin_handle_save() {
     $is_git_form      = isset( $_POST['idb_wpe_save_git_settings'] );
     $is_elements_form = isset( $_POST['idb_wpe_save_settings'] );
+    $is_cache_form    = isset( $_POST['idb_wpe_clear_update_cache'] );
 
-    if ( ! $is_git_form && ! $is_elements_form ) {
+    if ( ! $is_git_form && ! $is_elements_form && ! $is_cache_form ) {
         return '';
     }
 
     if ( ! current_user_can( 'manage_options' ) ) {
         wp_die( __( 'คุณไม่มีสิทธิ์เข้าถึงส่วนนี้', 'idb-wp-elements' ) );
+    }
+
+    /* -------------------------------------------------
+       ล้างแคชและตรวจหาอัปเดตใหม่
+       ------------------------------------------------- */
+    if ( $is_cache_form ) {
+        if ( ! isset( $_POST['idb_wpe_clear_update_cache_nonce'] ) || ! wp_verify_nonce( $_POST['idb_wpe_clear_update_cache_nonce'], 'idb_wpe_clear_update_cache' ) ) {
+            wp_die( __( 'ตรวจสอบความปลอดภัยไม่ผ่าน', 'idb-wp-elements' ) );
+        }
+
+        idb_wpe_clear_update_cache();
+
+        return 'cache';
     }
 
     /* -------------------------------------------------
@@ -113,6 +139,11 @@ function idb_wpe_admin_maybe_save() {
 
     if ( ! $saved ) {
         return;
+    }
+
+    if ( 'cache' === $saved ) {
+        wp_safe_redirect( add_query_arg( 'force-check', '1', admin_url( 'plugins.php' ) ) );
+        exit;
     }
 
     $args = array( 'page' => 'idb-wp-elements' );
@@ -337,6 +368,15 @@ function idb_wpe_admin_page_render() {
             </table>
 
             <?php submit_button( __( 'บันทึกการตั้งค่า Git', 'idb-wp-elements' ), 'primary', 'idb_wpe_save_git_settings' ); ?>
+        </form>
+
+        <form method="post" action="">
+            <?php wp_nonce_field( 'idb_wpe_clear_update_cache', 'idb_wpe_clear_update_cache_nonce' ); ?>
+            <input type="hidden" name="idb_wpe_clear_update_cache" value="1">
+            <p>
+                <button type="submit" class="button"><?php echo esc_html__( 'ล้างแคชและตรวจหาอัปเดตใหม่', 'idb-wp-elements' ); ?></button>
+                <span class="description"><?php echo esc_html__( 'ใช้เมื่อเพิ่งมี Release ใหม่แต่หน้า Plugins ยังไม่แสดงอัปเดต', 'idb-wp-elements' ); ?></span>
+            </p>
         </form>
 
         <hr>
@@ -628,7 +668,7 @@ function idb_wpe_admin_page_render() {
 
         <h2><?php echo esc_html__( 'เกี่ยวกับปลั๊กอิน', 'idb-wp-elements' ); ?></h2>
         <p><?php echo esc_html__( 'IDB WP Elements รวม Website Elements ที่ใช้งานบ่อยไว้ในปลั๊กอินเดียว โหลด Asset เฉพาะหน้าที่ใช้งานจริง รองรับ Responsive Design และอัปเดตผ่าน Git Repository', 'idb-wp-elements' ); ?></p>
-        <p><strong><?php echo esc_html__( 'เวอร์ชัน:', 'idb-wp-elements' ); ?></strong> 2.2.0</p>
+        <p><strong><?php echo esc_html__( 'เวอร์ชัน:', 'idb-wp-elements' ); ?></strong> 2.2.1</p>
         <p><strong><?php echo esc_html__( 'Text Domain:', 'idb-wp-elements' ); ?></strong> idb-wp-elements</p>
     </div>
 

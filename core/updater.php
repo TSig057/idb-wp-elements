@@ -85,7 +85,7 @@ class IDB_WP_Elements_Updater {
             return new WP_Error( 'idb_wpe_no_repo', __( 'ยังไม่ได้กำหนดค่า Git Repository', 'idb-wp-elements' ) );
         }
 
-        $cache_key = 'idb_wpe_github_release_' . md5( $this->api_url . '|' . $this->access_token );
+        $cache_key = 'idb_wpe_github_release_' . md5( $this->api_url . '|' . $this->access_token . '|' . get_option( 'idb_wpe_update_cache_version', '1' ) );
         $cached    = get_transient( $cache_key );
 
         if ( is_array( $cached ) ) {
@@ -95,7 +95,7 @@ class IDB_WP_Elements_Updater {
         $response = $this->github_api_request( $this->api_url );
 
         if ( ! is_wp_error( $response ) ) {
-            set_transient( $cache_key, $response, 3 * HOUR_IN_SECONDS );
+            set_transient( $cache_key, $response, 15 * MINUTE_IN_SECONDS );
         }
 
         return $response;
@@ -163,6 +163,11 @@ class IDB_WP_Elements_Updater {
                     $remote_version
                 ),
             );
+
+            // ล้าง no_update เดิม (ถ้ามี) เพื่อไม่ให้ WordPress คิดว่าปลั๊กอินเป็นเวอร์ชันล่าสุดแล้ว
+            if ( isset( $transient->no_update ) && is_array( $transient->no_update ) ) {
+                unset( $transient->no_update[ $this->plugin_file ] );
+            }
         }
 
         // ถ้าเดิมเป็น false และไม่มีอัปเดต ให้คืนค่าเดิมเพื่อไม่ให้กระทบ flow ของ WordPress

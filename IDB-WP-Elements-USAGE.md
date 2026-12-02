@@ -14,7 +14,7 @@ IDB WP Elements รวม Website Elements ที่ใช้งานจริ�
 |--------|-------------|
 | **ชื่อปลั๊กอิน** | IDB WP Elements |
 | **ไฟล์หลัก** | `idb-wp-elements.php` |
-| **เวอร์ชัน** | 2.2.0 |
+| **เวอร์ชัน** | 2.2.1 |
 | **Text Domain** | `idb-wp-elements` |
 | **CSS Prefix** | `idb-wpe-` (ทุก Element ใหม่) |
 | **Post Grid เดิม (legacy)** | ถูกลบออกตามความประสงค์ของผู้ใช้แล้ว (สำรองข้อมูลไว้ภายนอก) — ใช้ Post Grid ใหม่ในหัวข้อ 4.16 แทน |
@@ -504,7 +504,8 @@ echo do_shortcode( '[idb_wpe_tabs tabs="แท็บที่ 1|เนื้อ�
 | ชื่อ repository | ชื่อ repository ที่โฮสต์ปลั๊กอิน (เช่น `idb-wp-elements`) |
 | Access Token | สำหรับ Private Repo ให้สร้าง Personal Access Token และวางไว้ที่นี่ (Public Repo เว้นว่างได้) |
 
-หลังบันทึก ปลั๊กอินจะเช็กเวอร์ชันจาก GitHub Releases API และแจ้งอัปเดตในหน้า Plugins อัตโนมัติ
+หลังบันทึก ปลั๊กอินจะเช็กเวอร์ชันจาก GitHub Releases API และแจ้งอัปเดตในหน้า Plugins อัตโนมัติ  
+หากเพิ่งมี Release ใหม่แต่ยังไม่เห็นอัปเดต ให้กดปุ่ม **“ล้างแคชและตรวจหาอัปเดตใหม่”** ในหน้าตั้งค่า (ระบบจะล้าง transient และพาไปหน้า Plugins พร้อมตรวจใหม่ทันที)
 
 ### 6.4 รายการ Shortcode ตัวอย่าง
 แสดงรายการ shortcode ทั้งหมดพร้อมปุ่มคัดลอก สามารถคัดลอกไปวางในเนื้อหาหน้าหรือบทความได้ทันที

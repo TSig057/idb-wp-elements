@@ -4,7 +4,7 @@
 
 ออกแบบด้วย PHP + Pure CSS + Vanilla JS เพื่อให้โหลดเร็ว แยก Asset เฉพาะหน้าที่ใช้งานจริง รองรับ Responsive Design และไม่ชนกับ Theme
 
-**เวอร์ชันปัจจุบัน:** 2.2.0
+**เวอร์ชันปัจจุบัน:** 2.2.1
 
 ---
 
@@ -162,7 +162,7 @@ echo do_shortcode( '[idb_wpe_icon_box icon="star" title="บริการ" tex
 
 1. ไปที่ **IDB WP Elements → การตั้งค่าอัปเดตผ่าน Git Repository**
 2. ใส่ Owner, Repository และ Access Token (ถ้าเป็น Private Repo)
-3. สร้าง GitHub Release โดยใช้ Tag รูปแบบ `v2.2.0` (หรือใหม่กว่า)
+3. สร้าง GitHub Release โดยใช้ Tag รูปแบบ `v2.2.1` (หรือใหม่กว่า)
 4. WordPress จะแจ้งเตือนอัปเดตในหน้า **Plugins**
 
 หาก Release ไม่มีไฟล์ ZIP แนบ ระบบจะใช้ ZIP ของ Tag นั้นโดยอัตโนมัติ
