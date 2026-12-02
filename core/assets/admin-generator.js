@@ -122,6 +122,73 @@
             return '[' + tag + ( attrs ? ' ' + attrs : '' ) + ']';
         }
 
+        function syncIconPickers() {
+            var pickers = generator.querySelectorAll( '[data-icon-picker]' );
+
+            for ( var i = 0; i < pickers.length; i++ ) {
+                var picker = pickers[ i ];
+                var input  = picker.querySelector( 'input[type="hidden"][data-attr]' );
+                var search = picker.querySelector( '.idb-wpe-icon-picker__search' );
+                var items  = picker.querySelectorAll( '.idb-wpe-icon-picker__item' );
+                var value  = input ? input.value : '';
+
+                if ( search ) {
+                    search.value = '';
+                }
+
+                for ( var j = 0; j < items.length; j++ ) {
+                    var isSelected = items[ j ].getAttribute( 'data-icon' ) === value;
+                    items[ j ].classList.toggle( 'is-selected', isSelected );
+                    items[ j ].setAttribute( 'aria-selected', isSelected ? 'true' : 'false' );
+                    items[ j ].hidden = false;
+                }
+            }
+        }
+
+        function initIconPickers() {
+            var pickers = generator.querySelectorAll( '[data-icon-picker]' );
+
+            for ( var i = 0; i < pickers.length; i++ ) {
+                ( function( picker ) {
+                    var input  = picker.querySelector( 'input[type="hidden"][data-attr]' );
+                    var search = picker.querySelector( '.idb-wpe-icon-picker__search' );
+                    var items  = picker.querySelectorAll( '.idb-wpe-icon-picker__item' );
+
+                    if ( ! input ) {
+                        return;
+                    }
+
+                    for ( var j = 0; j < items.length; j++ ) {
+                        items[ j ].addEventListener( 'click', function() {
+                            input.value = this.getAttribute( 'data-icon' );
+
+                            for ( var k = 0; k < items.length; k++ ) {
+                                var selected = items[ k ] === this;
+                                items[ k ].classList.toggle( 'is-selected', selected );
+                                items[ k ].setAttribute( 'aria-selected', selected ? 'true' : 'false' );
+                            }
+
+                            input.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+                            input.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+                        } );
+                    }
+
+                    if ( search ) {
+                        search.addEventListener( 'input', function() {
+                            var term = search.value.toLowerCase().trim();
+
+                            for ( var k = 0; k < items.length; k++ ) {
+                                var name = items[ k ].getAttribute( 'data-icon' ).toLowerCase();
+                                items[ k ].hidden = ( '' !== term && name.indexOf( term ) === -1 );
+                            }
+                        } );
+                    }
+                } )( pickers[ i ] );
+            }
+
+            syncIconPickers();
+        }
+
         function update() {
             output.value = buildShortcode();
         }
@@ -143,6 +210,7 @@
             }
 
             toggleGroups();
+            syncIconPickers();
             update();
         }
 
@@ -169,6 +237,7 @@
 
         elementSelect.addEventListener( 'change', function() {
             toggleGroups();
+            syncIconPickers();
             update();
         });
 
@@ -195,6 +264,7 @@
             output.select();
         });
 
+        initIconPickers();
         toggleGroups();
         update();
     }

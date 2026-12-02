@@ -59,7 +59,7 @@ function idb_wpe_icon_ensure_assets() {
 function idb_wpe_icon_shortcode( $atts ) {
     $atts = shortcode_atts(
         array(
-            'icon'  => '★',
+            'icon'  => 'star',
             'size'  => 'md',        // sm, md, lg, xl
             'color' => '',
             'link'  => '',
@@ -73,7 +73,7 @@ function idb_wpe_icon_shortcode( $atts ) {
         return '';
     }
 
-    $icon  = wp_kses_post( $atts['icon'] );
+    $icon  = (string) $atts['icon'];
     $size  = sanitize_key( $atts['size'] );
     $color = sanitize_hex_color( $atts['color'] ) ?: '';
     $link  = esc_url_raw( $atts['link'] );
@@ -91,11 +91,11 @@ function idb_wpe_icon_shortcode( $atts ) {
 
     if ( $link ) {
         $classes  .= ' idb-wpe-icon--link';
-        $link_label = $label ? $label : wp_strip_all_tags( $icon );
+        $link_label = $label ? $label : idb_wpe_get_icon_label( $icon, wp_strip_all_tags( $icon ) );
         $aria_attr  = ' aria-label="' . esc_attr( $link_label ) . '"';
 
         return '<a href="' . esc_url( $link ) . '" class="' . esc_attr( $classes ) . '"' . $style_attr . $aria_attr . '>'
-            . '<span class="idb-wpe-icon__glyph" aria-hidden="true">' . $icon . '</span>'
+            . '<span class="idb-wpe-icon__glyph" aria-hidden="true">' . idb_wpe_render_icon( $icon ) . '</span>'
             . '</a>';
     }
 
@@ -106,7 +106,7 @@ function idb_wpe_icon_shortcode( $atts ) {
     }
 
     return '<span class="' . esc_attr( $classes ) . '"' . $style_attr . $aria_attr . '>'
-        . '<span class="idb-wpe-icon__glyph">' . $icon . '</span>'
+        . '<span class="idb-wpe-icon__glyph">' . idb_wpe_render_icon( $icon ) . '</span>'
         . '</span>';
 }
 add_shortcode( 'idb_wpe_icon', 'idb_wpe_icon_shortcode' );

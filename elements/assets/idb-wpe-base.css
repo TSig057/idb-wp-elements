@@ -199,6 +199,20 @@
 /* -------------------------------------------------
    5. Element roots (Icon / Post Grid / Image Grid / Card Grid)
    ------------------------------------------------- */
+.idb-wpe-icon-svg {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+.idb-wpe-icon__glyph > svg,
+.idb-wpe-icon-box__icon-char > svg,
+.idb-wpe-card-grid__icon > svg {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+}
 :where(
   .idb-wpe-icon,
   .idb-wpe-post-grid,

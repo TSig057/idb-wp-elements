@@ -168,6 +168,36 @@ function idb_wpe_is_element_enabled( $slug ) {
     return (bool) $settings[ $slug ];
 }
 
+/**
+ * แสดง Icon Picker สำหรับหน้า Shortcode Generator
+ *
+ * @param string $field_id ID ของ hidden input
+ * @param string $selected ไอคอนที่เลือกอยู่
+ * @param string $attr     ชื่อ attribute ใน shortcode
+ * @param string $default  ค่าเริ่มต้นเมื่อกด Reset
+ */
+function idb_wpe_admin_render_icon_picker( $field_id, $selected = 'star', $attr = 'icon', $default = 'star' ) {
+    $icons = idb_wpe_get_icon_library();
+
+    echo '<div class="idb-wpe-icon-picker" data-icon-picker>';
+    echo '<input type="hidden" id="' . esc_attr( $field_id ) . '" data-attr="' . esc_attr( $attr ) . '" data-default="' . esc_attr( $default ) . '" value="' . esc_attr( $selected ) . '">';
+    echo '<input type="search" class="idb-wpe-icon-picker__search" placeholder="' . esc_attr__( 'ค้นหาไอคอน...', 'idb-wp-elements' ) . '" aria-label="' . esc_attr__( 'ค้นหาไอคอน', 'idb-wp-elements' ) . '">';
+    echo '<div class="idb-wpe-icon-picker__grid" role="listbox" aria-label="' . esc_attr__( 'เลือกไอคอน', 'idb-wp-elements' ) . '">';
+
+    foreach ( $icons as $name => $data ) {
+        $is_selected = ( $name === $selected );
+        $classes     = 'idb-wpe-icon-picker__item' . ( $is_selected ? ' is-selected' : '' );
+
+        echo '<button type="button" class="' . esc_attr( $classes ) . '" data-icon="' . esc_attr( $name ) . '" title="' . esc_attr( $data['label'] ) . '" role="option" aria-selected="' . ( $is_selected ? 'true' : 'false' ) . '">';
+        echo idb_wpe_render_icon( $name, array( 'class' => 'idb-wpe-icon-picker__svg' ) );
+        echo '<span class="idb-wpe-icon-picker__name">' . esc_html( $name ) . '</span>';
+        echo '</button>';
+    }
+
+    echo '</div>';
+    echo '</div>';
+}
+
 /* -------------------------------------------------
    5. Render หน้าตั้งค่า
    ------------------------------------------------- */
@@ -179,8 +209,8 @@ function idb_wpe_admin_page_render() {
 
     // ข้อมูล Shortcode reference สำหรับแสดงในหน้า admin
     $shortcode_reference = array(
-        'icon'              => array( 'idb_wpe_icon',              'ไอคอนเดี่ยวแบบเบา', '[idb_wpe_icon icon="★" size="lg" color="#0073aa"]' ),
-        'icon-box'          => array( 'idb_wpe_icon_box',          'ไอคอน + หัวข้อ + คำอธิบาย + ลิงก์', '[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบาย" link="https://example.com" link_text="อ่านต่อ" color="#0073aa" align="center"]' ),
+        'icon'              => array( 'idb_wpe_icon',              'ไอคอนเดี่ยวแบบเบา (Inline SVG)', '[idb_wpe_icon icon="star" size="lg" color="#0073aa"]' ),
+        'icon-box'          => array( 'idb_wpe_icon_box',          'ไอคอน + หัวข้อ + คำอธิบาย + ลิงก์', '[idb_wpe_icon_box icon="star" title="บริการ" text="คำอธิบาย" link="https://example.com" link_text="อ่านต่อ" color="#0073aa" align="center"]' ),
         'image-box'         => array( 'idb_wpe_image_box',         'รูปภาพ + หัวข้อ + คำอธิบาย + ลิงก์', '[idb_wpe_image_box image="img.jpg" title="หัวข้อ" link="https://example.com" size="md"]' ),
         'button'            => array( 'idb_wpe_button',            'ปุ่มกดหลายรูปแบบ', '[idb_wpe_button text="อ่านต่อ" link="https://example.com" style="primary" size="lg" shape="pill"]' ),
         'logo-grid'         => array( 'idb_wpe_logo_grid',         'โลโก้หลายอันเรียงเป็นกริด', '[idb_wpe_logo_grid logos="a.png|แบรนด์A|https://a.com;b.png|แบรนด์B|https://b.com" cols="4" filter="grayscale" hover="color"]' ),
@@ -188,7 +218,7 @@ function idb_wpe_admin_page_render() {
         'statistics'        => array( 'idb_wpe_statistics',        'สถิติแสดงตัวเลขใหญ่', '[idb_wpe_statistics stats="10|ปีประสบการณ์|500|โครงการ|99|ลูกค้าพึงพอใจ" cols="4"]' ),
         'post-grid'         => array( 'idb_wpe_post_grid',         'Grid/Masonry บทความจาก WP_Query (รองรับ [idb_post_grid])', '[idb_wpe_post_grid layout="grid" columns="3" posts_per_page="6" category="news" aspect_ratio="4-3" show_image="yes" show_date="yes" show_excerpt="yes" read_more_text="อ่านต่อ"]' ),
         'image-grid'        => array( 'idb_wpe_image_grid',        'แกลเลอรีรูปภาพจาก Attachment IDs', '[idb_wpe_image_grid ids="1,2,3,4" layout="grid" columns="3" size="medium_large" link="none" aspect_ratio="4-3"]' ),
-        'card-grid'         => array( 'idb_wpe_card_grid',         'การ์ดเนื้อหาที่กำหนดเอง (Grid/Masonry)', '[idb_wpe_card_grid layout="grid" columns="3" aspect_ratio="4-3"][idb_wpe_card_item image="img.jpg" icon="★" title="หัวข้อ" text="คำอธิบาย" link="https://example.com" link_text="อ่านต่อ"][/idb_wpe_card_grid]' ),
+        'card-grid'         => array( 'idb_wpe_card_grid',         'การ์ดเนื้อหาที่กำหนดเอง (Grid/Masonry)', '[idb_wpe_card_grid layout="grid" columns="3" aspect_ratio="4-3"][idb_wpe_card_item image="img.jpg" icon="star" title="หัวข้อ" text="คำอธิบาย" link="https://example.com" link_text="อ่านต่อ"][/idb_wpe_card_grid]' ),
         'related-posts'     => array( 'idb_wpe_related_posts',     'บทความที่เกี่ยวข้อง (จากหมวดหมู่เดียวกัน)', '[idb_wpe_related_posts count="4" cols="4" excerpt_length="20"]' ),
         'breadcrumb'        => array( 'idb_wpe_breadcrumb',        'breadcrumb นำทางจากโครงสร้างหน้า/หมวดหมู่', '[idb_wpe_breadcrumb separator="›" show_home="yes" max_depth="5"]' ),
         'table-of-contents' => array( 'idb_wpe_toc',               'สารบัญจากหัวข้อ H2-H4 ในเนื้อหา', '[idb_wpe_toc levels="2,3" min_headings="2" title="สารบัญ" collapsible="yes"]' ),
@@ -333,9 +363,9 @@ function idb_wpe_admin_page_render() {
 
             <div class="idb-wpe-gen-group" data-element="icon">
                 <div class="idb-wpe-gen-grid">
-                    <div class="idb-wpe-gen-field">
-                        <label for="idb-wpe-gen-icon">Icon</label>
-                        <input type="text" id="idb-wpe-gen-icon" data-attr="icon" data-default="★" value="★">
+                    <div class="idb-wpe-gen-field idb-wpe-gen-field--wide">
+                        <label for="idb-wpe-gen-icon"><?php echo esc_html__( 'เลือกไอคอน', 'idb-wp-elements' ); ?></label>
+                        <?php idb_wpe_admin_render_icon_picker( 'idb-wpe-gen-icon', 'star', 'icon', 'star' ); ?>
                     </div>
                     <div class="idb-wpe-gen-field">
                         <label for="idb-wpe-gen-icon-size">Size</label>
@@ -363,9 +393,9 @@ function idb_wpe_admin_page_render() {
 
             <div class="idb-wpe-gen-group" data-element="icon-box">
                 <div class="idb-wpe-gen-grid">
-                    <div class="idb-wpe-gen-field">
-                        <label for="idb-wpe-gen-box-icon">Icon</label>
-                        <input type="text" id="idb-wpe-gen-box-icon" data-attr="icon" data-default="★" value="★">
+                    <div class="idb-wpe-gen-field idb-wpe-gen-field--wide">
+                        <label for="idb-wpe-gen-box-icon"><?php echo esc_html__( 'เลือกไอคอน', 'idb-wp-elements' ); ?></label>
+                        <?php idb_wpe_admin_render_icon_picker( 'idb-wpe-gen-box-icon', 'star', 'icon', 'star' ); ?>
                     </div>
                     <div class="idb-wpe-gen-field">
                         <label for="idb-wpe-gen-box-title">Title</label>
@@ -557,7 +587,7 @@ function idb_wpe_admin_page_render() {
                     </div>
                     <div class="idb-wpe-gen-field idb-wpe-gen-field--wide">
                         <label for="idb-wpe-gen-cg-items">Card items (1 บรรทัด = 1 การ์ด)</label>
-                        <textarea id="idb-wpe-gen-cg-items" data-attr="items" data-default="/wp-content/uploads/service.jpg|★|ชื่อการ์ด|คำอธิบายการ์ด|https://example.com|อ่านต่อ" rows="5">/wp-content/uploads/service.jpg|★|ชื่อการ์ด|คำอธิบายการ์ด|https://example.com|อ่านต่อ</textarea>
+                        <textarea id="idb-wpe-gen-cg-items" data-attr="items" data-default="/wp-content/uploads/service.jpg|star|ชื่อการ์ด|คำอธิบายการ์ด|https://example.com|อ่านต่อ" rows="5">/wp-content/uploads/service.jpg|star|ชื่อการ์ด|คำอธิบายการ์ด|https://example.com|อ่านต่อ</textarea>
                         <p class="description">รูปแบบ: <code>image|icon|title|text|link|link_text</code></p>
                     </div>
                 </div>
@@ -598,7 +628,7 @@ function idb_wpe_admin_page_render() {
 
         <h2><?php echo esc_html__( 'เกี่ยวกับปลั๊กอิน', 'idb-wp-elements' ); ?></h2>
         <p><?php echo esc_html__( 'IDB WP Elements รวม Website Elements ที่ใช้งานบ่อยไว้ในปลั๊กอินเดียว โหลด Asset เฉพาะหน้าที่ใช้งานจริง รองรับ Responsive Design และอัปเดตผ่าน Git Repository', 'idb-wp-elements' ); ?></p>
-        <p><strong><?php echo esc_html__( 'เวอร์ชัน:', 'idb-wp-elements' ); ?></strong> 2.1.1</p>
+        <p><strong><?php echo esc_html__( 'เวอร์ชัน:', 'idb-wp-elements' ); ?></strong> 2.2.0</p>
         <p><strong><?php echo esc_html__( 'Text Domain:', 'idb-wp-elements' ); ?></strong> idb-wp-elements</p>
     </div>
 
@@ -702,6 +732,65 @@ function idb_wpe_admin_page_render() {
         margin-top: 1rem;
         padding-top: 1rem;
         border-top: 1px solid #ddd;
+    }
+
+    /* Icon Picker */
+    .idb-wpe-icon-picker {
+        padding: 0.75rem;
+        background: #fff;
+        border: 1px solid #ccd0d4;
+        border-radius: 4px;
+    }
+    .idb-wpe-icon-picker__search {
+        width: 100%;
+        margin-bottom: 0.75rem;
+    }
+    .idb-wpe-icon-picker__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+        gap: 0.5rem;
+        max-height: 320px;
+        overflow-y: auto;
+        padding: 0.25rem;
+    }
+    .idb-wpe-icon-picker__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        min-height: 72px;
+        padding: 0.5rem 0.25rem;
+        background: #fff;
+        border: 1px solid #dcdcde;
+        border-radius: 4px;
+        cursor: pointer;
+        color: #1d2327;
+        font-size: 12px;
+        line-height: 1.2;
+        word-break: break-word;
+    }
+    .idb-wpe-icon-picker__item:hover,
+    .idb-wpe-icon-picker__item:focus-visible {
+        border-color: #2271b1;
+        outline: 2px solid #2271b1;
+        outline-offset: -2px;
+    }
+    .idb-wpe-icon-picker__item.is-selected {
+        border-color: #2271b1;
+        background: #f0f6fc;
+        box-shadow: 0 0 0 1px #2271b1 inset;
+    }
+    .idb-wpe-icon-picker__svg {
+        width: 28px;
+        height: 28px;
+    }
+    .idb-wpe-icon-picker__name {
+        display: block;
+        text-align: center;
+    }
+    .idb-wpe-icon-picker__item[hidden] {
+        display: none;
     }
     .idb-wpe-gen-output label {
         display: block;

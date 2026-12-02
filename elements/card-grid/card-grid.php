@@ -78,7 +78,7 @@ function idb_wpe_card_item_shortcode( $atts ) {
 
     $image      = esc_url_raw( $atts['image'] );
     $image_size = sanitize_key( $atts['image_size'] );
-    $icon       = wp_kses_post( $atts['icon'] );
+    $icon       = (string) $atts['icon'];
     $title      = wp_kses_post( $atts['title'] );
     $text       = wp_kses_post( $atts['text'] );
     $link       = esc_url_raw( $atts['link'] );
@@ -113,7 +113,7 @@ function idb_wpe_card_item_shortcode( $atts ) {
 
         <div class="idb-wpe-card-grid__body">
             <?php if ( $icon ) : ?>
-                <span class="idb-wpe-card-grid__icon" aria-hidden="true"><?php echo $icon; ?></span>
+                <span class="idb-wpe-card-grid__icon" aria-hidden="true"><?php echo idb_wpe_render_icon( $icon ); ?></span>
             <?php endif; ?>
 
             <?php if ( $title ) : ?>

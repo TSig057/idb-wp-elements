@@ -3,7 +3,7 @@
  * Plugin Name: IDB WP Elements
  * Plugin URI:  https://idbthai.com/
  * Description: รวม Website Elements ที่ใช้งานบ่อยและจำเป็นต่อการสร้างเว็บไซต์ พัฒนาเป็นปลั๊กอินแยกอิสระ ไม่ต้องพึ่งพา Elementor หรือ Page Builder ภายนอก ต่อยอดพื้นฐานจาก IDB Post Grid เดิม ให้นำ Elements ไปใช้ซ้ำได้ในหลายหน้าผ่าน Shortcode
- * Version:     2.1.1
+ * Version:     2.2.0
  * Author:      TSignature
  * Author URI:  https://idbthai.com/
  * Email:       t.signature89@gmail.com
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'IDB_WPE_VERSION', '2.1.1' );
+define( 'IDB_WPE_VERSION', '2.2.0' );
 define( 'IDB_WPE_FILE', __FILE__ );
 define( 'IDB_WPE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IDB_WPE_URL', plugin_dir_url( __FILE__ ) );

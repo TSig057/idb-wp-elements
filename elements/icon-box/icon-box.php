@@ -76,7 +76,7 @@ function idb_wpe_icon_box_ensure_assets() {
 function idb_wpe_icon_box_shortcode( $atts ) {
     $atts = shortcode_atts(
         array(
-            'icon'   => '★',
+            'icon'   => 'star',
             'title'  => '',
             'text'   => '',
             'link'   => '',
@@ -89,7 +89,7 @@ function idb_wpe_icon_box_shortcode( $atts ) {
         'idb_wpe_icon_box'
     );
 
-    $icon      = wp_kses_post( $atts['icon'] );
+    $icon      = (string) $atts['icon'];
     $title     = wp_kses_post( $atts['title'] );
     $text      = wp_kses_post( $atts['text'] );
     $link      = esc_url_raw( $atts['link'] );
@@ -116,7 +116,7 @@ function idb_wpe_icon_box_shortcode( $atts ) {
     ?>
     <div class="idb-wpe-icon-box<?php echo $align_class . $size_class; ?>"<?php echo $style_attr; ?>>
         <div class="idb-wpe-icon-box__icon">
-            <span class="idb-wpe-icon-box__icon-char"><?php echo esc_html( $icon ); ?></span>
+            <span class="idb-wpe-icon-box__icon-char"><?php echo idb_wpe_render_icon( $icon ); ?></span>
         </div>
         <div class="idb-wpe-icon-box__content">
             <?php if ( $title ) : ?>

@@ -14,7 +14,7 @@ IDB WP Elements รวม Website Elements ที่ใช้งานจริ�
 |--------|-------------|
 | **ชื่อปลั๊กอิน** | IDB WP Elements |
 | **ไฟล์หลัก** | `idb-wp-elements.php` |
-| **เวอร์ชัน** | 2.1.1 |
+| **เวอร์ชัน** | 2.2.0 |
 | **Text Domain** | `idb-wp-elements` |
 | **CSS Prefix** | `idb-wpe-` (ทุก Element ใหม่) |
 | **Post Grid เดิม (legacy)** | ถูกลบออกตามความประสงค์ของผู้ใช้แล้ว (สำรองข้อมูลไว้ภายนอก) — ใช้ Post Grid ใหม่ในหัวข้อ 4.16 แทน |
@@ -63,14 +63,16 @@ IDB WP Elements รวม Website Elements ที่ใช้งานจริ�
 กล่องไอคอน + หัวข้อ + คำอธิบาย (Pure CSS)
 
 ```
-[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบายสั้น ๆ" color="#0073aa" align="center" size="md"]
+[idb_wpe_icon_box icon="star" title="บริการ" text="คำอธิบายสั้น ๆ" link="https://example.com" link_text="อ่านต่อ" color="#0073aa" align="center" size="md"]
 ```
 
 | Attribute | ค่าที่รับ | Default | หมายเหตุ |
 |-----------|-----------|---------|----------|
-| `icon` | ข้อความ / อักขระพิเศษ | `★` | ไอคอนที่แสดง |
+| `icon` | ชื่อไอคอน / ข้อความ / Custom SVG | `star` | ไอคอนที่แสดง (ดูรายชื่อในหัวข้อ 4.15) |
 | `title` | ข้อความ | `''` | หัวข้อ |
 | `text` | ข้อความ | `''` | คำอธิบาย |
+| `link` | URL | `''` | ลิงก์ของหัวข้อ/ปุ่ม |
+| `link_text` | ข้อความ | `''` | ข้อความลิงก์ (ถ้าเว้นว่าง หัวข้อจะเป็นลิงก์) |
 | `color` | hex color | `''` | สีไอคอนและชื่อหัวข้อ |
 | `size` | `sm`, `md`, `lg` | `md` | ขนาดกล่อง |
 | `align` | `left`, `center`, `right` | `left` | การจัดแนว |
@@ -300,19 +302,55 @@ breadcrumb นำทางจากโครงสร้างหน้า/ห�
 
 ### 4.15 Icon — `[idb_wpe_icon]`
 
-ไอคอนเดี่ยวแบบเบา ใช้ข้อความ/อักขระ/Emoji โดยไม่โหลด Font Library ภายนอก
+ไอคอนเดี่ยวแบบเบา รองรับ 3 รูปแบบ:
+
+1. **ชื่อไอคอนจาก Library** เช่น `icon="home"` → แสดงเป็น Inline SVG
+2. **ข้อความ / อักขระ / Emoji** เช่น `icon="★"` → แสดงเป็นข้อความ
+3. **Custom SVG** ที่ผ่านการ Sanitize เช่น `icon='<svg viewBox="0 0 24 24">...</svg>'`
 
 ```
-[idb_wpe_icon icon="★" size="lg" color="#0073aa" link="https://example.com" label="ไปหน้าบริการ"]
+[idb_wpe_icon icon="star" size="lg" color="#0073aa" link="https://example.com" label="ไปหน้าบริการ"]
 ```
 
 | Attribute | ค่าที่รับ | Default | หมายเหตุ |
 |-----------|-----------|---------|----------|
-| `icon` | ข้อความ / อักขระ | `★` | ไอคอนที่แสดง |
+| `icon` | ชื่อไอคอน / ข้อความ / Custom SVG | `star` | ไอคอนที่แสดง |
 | `size` | `sm`, `md`, `lg`, `xl` | `md` | ขนาดไอคอน |
-| `color` | hex color | `''` | สีไอคอน |
+| `color` | hex color | `''` | สีไอคอน (ใช้ `currentColor`) |
 | `link` | URL | `''` | ห่อไอคอนด้วยลิงก์ |
 | `label` | ข้อความ | `''` | `aria-label` สำหรับ Screen Reader |
+
+#### รายชื่อไอคอนทั้งหมด (55 ไอคอน)
+
+**UI & Navigation**
+
+```
+home, search, menu, close, check, check-circle, plus, minus, arrow-right, arrow-left,
+chevron-down, chevron-right, external-link, link, copy, download, upload, share, filter, settings
+```
+
+**Contact & Social**
+
+```
+phone, mail, map-pin, clock, calendar, globe, message-circle, send, user, users
+```
+
+**Business & Features**
+
+```
+star, heart, shield-check, award, zap, sparkles, thumbs-up, rocket, target,
+trending-up, briefcase, layers, grid
+```
+
+**Commerce & Content**
+
+```
+shopping-cart, shopping-bag, tag, credit-card, gift, image, video,
+file-text, book-open, help-circle, info, alert-circle
+```
+
+> ไอคอนทั้งหมดเป็น Inline SVG `viewBox="0 0 24 24"` และใช้ `stroke="currentColor"` จึงเปลี่ยนสีตาม `color` ของ Shortcode ได้  
+> Custom SVG จะถูกกรอง tag/attribute ที่ไม่อนุญาตออกก่อนแสดงผล
 
 ---
 
@@ -375,7 +413,7 @@ breadcrumb นำทางจากโครงสร้างหน้า/ห�
 
 ```
 [idb_wpe_card_grid layout="grid" columns="3" aspect_ratio="4-3"]
-[idb_wpe_card_item image="1" icon="★" title="ชื่อการ์ด" text="คำอธิบายการ์ด" link="https://example.com" link_text="อ่านต่อ"]
+[idb_wpe_card_item image="1" icon="star" title="ชื่อการ์ด" text="คำอธิบายการ์ด" link="https://example.com" link_text="อ่านต่อ"]
 [idb_wpe_card_item image="2" icon="◆" title="การ์ดที่ 2" text="คำอธิบายการ์ดที่ 2" link="https://example.com" link_text="ดูรายละเอียด"]
 [/idb_wpe_card_grid]
 ```
@@ -424,7 +462,7 @@ breadcrumb นำทางจากโครงสร้างหน้า/ห�
 ## 5. การใช้ในไฟล์ Theme (do_shortcode)
 
 ```php
-<?php echo do_shortcode( '[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบาย" align="center"]' ); ?>
+<?php echo do_shortcode( '[idb_wpe_icon_box icon="star" title="บริการ" text="คำอธิบาย" align="center"]' ); ?>
 ```
 
 - กรณีเรียกผ่าน `do_shortcode()` ในไฟล์ theme / widget ที่ไม่มี shortcode ใน `post_content`  
@@ -490,7 +528,7 @@ echo do_shortcode( '[idb_wpe_tabs tabs="แท็บที่ 1|เนื้อ�
 ### 8.1 หน้าบริการ แบบ Icon Box เรียงกลาง
 
 ```
-[idb_wpe_icon_box icon="★" title="ออกแบบเว็บไซต์" text="เว็บไซต์สวย ทันสมัย รองรับมือถือ" color="#1a73e8" align="center" size="lg"]
+[idb_wpe_icon_box icon="star" title="ออกแบบเว็บไซต์" text="เว็บไซต์สวย ทันสมัย รองรับมือถือ" color="#1a73e8" align="center" size="lg"]
 [idb_wpe_icon_box icon="⚡" title="ความเร็วสูง" text="โหลดหน้าเว็บเร็ว ติดอันดับ SEO" color="#ff9800" align="center" size="lg"]
 [idb_wpe_icon_box icon="🛡️" title="ปลอดภัย" text="ระบบรักษาความปลอดภัยมาตรฐานสากล" color="#4caf50" align="center" size="lg"]
 ```
@@ -527,6 +565,7 @@ IDB WP Elements/
 ├── PROJECT-UPDATE.md                ← สรุปความคืบหน้าของโครงการ
 ├── core/
 │   ├── core-loader.php              ← Core Loader (จัดการ Shortcode + Conditional Asset Loading)
+│   ├── icons.php                    ← คลังไอคอน Inline SVG กลาง (55 ไอคอน)
 │   ├── admin.php                    ← หน้าเมนู IDB WP Elements (Phase 4 + Phase 5 Git settings)
 │   ├── updater.php                  ← Git Updater (เช็กเวอร์ชันจาก GitHub Releases API)
 │   ├── assets/

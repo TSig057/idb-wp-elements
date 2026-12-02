@@ -4,13 +4,14 @@
 
 ออกแบบด้วย PHP + Pure CSS + Vanilla JS เพื่อให้โหลดเร็ว แยก Asset เฉพาะหน้าที่ใช้งานจริง รองรับ Responsive Design และไม่ชนกับ Theme
 
-**เวอร์ชันปัจจุบัน:** 2.1.1
+**เวอร์ชันปัจจุบัน:** 2.2.0
 
 ---
 
 ## คุณสมบัติเด่น
 
-- **13 Elements** ครบสำหรับการสร้างหน้าเว็บทั่วไป
+- **17 Elements** ครบสำหรับการสร้างหน้าเว็บทั่วไป
+- **Icon Library** — Inline SVG 55 ไอคอน พร้อม Icon Picker ในหน้า Admin
 - **Shortcode-based** — วางในหน้า/บทความ หรือเรียกผ่าน `do_shortcode()` ใน Theme
 - **Conditional Asset Loading** — โหลด CSS/JS เฉพาะหน้าที่มี Shortcode ของ Element นั้น
 - **ไม่ใช้ jQuery / Framework ภายนอก** — Vanilla JS ขนาดเล็ก
@@ -38,6 +39,10 @@
 | 11 | Copy to Clipboard | `[idb_wpe_copy_to_clipboard]` | คัดลอกข้อความไปคลิปบอร์ด |
 | 12 | Pricing Table | `[idb_wpe_pricing_table]` | ตารางราคาหลายแผน พร้อมแผนแนะนำ |
 | 13 | Statistics | `[idb_wpe_statistics]` | แสดงตัวเลขสถิติพร้อมคำอธิบาย |
+| 14 | Icon | `[idb_wpe_icon]` | ไอคอนเดี่ยวจาก Inline SVG Library |
+| 15 | Post Grid | `[idb_wpe_post_grid]` / `[idb_post_grid]` | Grid/Masonry บทความ พร้อมรูป 4:3 |
+| 16 | Image Grid | `[idb_wpe_image_grid]` | แกลเลอรีรูปจาก Attachment IDs |
+| 17 | Card Box Grid | `[idb_wpe_card_grid]` + `[idb_wpe_card_item]` | การ์ดเนื้อหาที่กำหนดเอง |
 
 ---
 
@@ -62,10 +67,19 @@
 
 ## วิธีใช้งานเบื้องต้น
 
+### Icon
+
+```
+[idb_wpe_icon icon="star" size="lg" color="#0073aa"]
+```
+
+> `icon` รองรับชื่อไอคอนจาก Inline SVG Library 55 ไอคอน, ข้อความ/Emoji หรือ Custom SVG ที่ผ่านการ sanitize  
+> ดูรายชื่อทั้งหมดได้ใน `IDB-WP-Elements-USAGE.md` หัวข้อ 4.15
+
 ### Icon Box
 
 ```
-[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบาย" color="#0073aa" align="center" size="md"]
+[idb_wpe_icon_box icon="star" title="บริการ" text="คำอธิบาย" color="#0073aa" align="center" size="md"]
 ```
 
 ### Button
@@ -124,7 +138,7 @@
 
 ```php
 <?php
-echo do_shortcode( '[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบาย" align="center"]' );
+echo do_shortcode( '[idb_wpe_icon_box icon="star" title="บริการ" text="คำอธิบาย" align="center"]' );
 ?>
 ```
 
@@ -148,7 +162,7 @@ echo do_shortcode( '[idb_wpe_icon_box icon="★" title="บริการ" text
 
 1. ไปที่ **IDB WP Elements → การตั้งค่าอัปเดตผ่าน Git Repository**
 2. ใส่ Owner, Repository และ Access Token (ถ้าเป็น Private Repo)
-3. สร้าง GitHub Release โดยใช้ Tag รูปแบบ `v2.1.1` (หรือใหม่กว่า)
+3. สร้าง GitHub Release โดยใช้ Tag รูปแบบ `v2.2.0` (หรือใหม่กว่า)
 4. WordPress จะแจ้งเตือนอัปเดตในหน้า **Plugins**
 
 หาก Release ไม่มีไฟล์ ZIP แนบ ระบบจะใช้ ZIP ของ Tag นั้นโดยอัตโนมัติ
@@ -163,17 +177,24 @@ idb-wp-elements/
 ├── README.md
 ├── IDB-WP-Elements-USAGE.md     ← คู่มือการใช้งาน
 ├── core/
-│   ├── core-loader.php          ← Core Loader / Shared Assets
-│   ├── admin.php                ← หน้า Settings ใน Admin
-│   └── updater.php              ← Git Update (GitHub Releases)
+│   ├── core-loader.php          ← Core Loader / Shared Assets / Image Sizes
+│   ├── icons.php                ← คลังไอคอน Inline SVG 55 ไอคอน
+│   ├── admin.php                ← หน้า Settings + Shortcode Generator
+│   ├── updater.php              ← Git Update (GitHub Releases)
+│   └── assets/
+│       └── admin-generator.js   ← Generator JS (โหลดเฉพาะหน้า Admin)
 └── elements/
     ├── assets/idb-wpe-base.css  ← Shared Base CSS
+    ├── icon/
     ├── icon-box/
     ├── image-box/
     ├── button/
     ├── logo-grid/
     ├── pricing-table/
     ├── statistics/
+    ├── post-grid/
+    ├── image-grid/
+    ├── card-grid/
     ├── related-posts/
     ├── breadcrumb/
     ├── table-of-contents/
