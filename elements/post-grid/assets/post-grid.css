@@ -1,0 +1,157 @@
+/*
+ * IDB WP Elements – Post Grid (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-post-grid-
+ */
+
+.idb-wpe-post-grid {
+  width: 100%;
+  max-width: 100%;
+}
+
+.idb-wpe-post-grid--layout-grid {
+  display: grid;
+  grid-template-columns: repeat( var(--idb-wpe-post-grid-cols, 3), minmax( 0, 1fr ) );
+  gap: var(--idb-wpe-spacing, 1rem);
+}
+
+.idb-wpe-post-grid--layout-masonry {
+  column-count: var(--idb-wpe-post-grid-cols, 3);
+  column-gap: var(--idb-wpe-spacing, 1rem);
+}
+
+.idb-wpe-post-grid__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  border-radius: var(--idb-wpe-radius, 8px);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.idb-wpe-post-grid--layout-masonry .idb-wpe-post-grid__card {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 var(--idb-wpe-spacing, 1rem);
+  break-inside: avoid;
+  vertical-align: top;
+}
+
+.idb-wpe-post-grid__card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix( in srgb, #000000 10%, transparent );
+}
+
+.idb-wpe-post-grid__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--idb-wpe-post-grid-ratio, 4 / 3);
+  overflow: hidden;
+  line-height: 0;
+  background: color-mix( in srgb, #000000 6%, #ffffff );
+}
+
+.idb-wpe-post-grid__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.idb-wpe-post-grid__card:hover .idb-wpe-post-grid__img {
+  transform: scale(1.04);
+}
+
+/* auto = ใช้ความสูงตามธรรมชาติของภาพ (เหมาะกับ Masonry) */
+.idb-wpe-post-grid--ratio-auto .idb-wpe-post-grid__thumb {
+  aspect-ratio: auto;
+}
+
+.idb-wpe-post-grid--ratio-auto .idb-wpe-post-grid__img {
+  height: auto;
+}
+
+.idb-wpe-post-grid__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
+}
+
+.idb-wpe-post-grid__date {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--idb-wpe-color-muted, #666666);
+  font-size: 0.78rem;
+}
+
+.idb-wpe-post-grid__title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.idb-wpe-post-grid__title a {
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  text-decoration: none;
+}
+
+.idb-wpe-post-grid__title a:hover {
+  color: var(--idb-wpe-color-accent, #0073aa);
+}
+
+.idb-wpe-post-grid__excerpt {
+  margin: 0;
+  color: var(--idb-wpe-color-muted, #666666);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.idb-wpe-post-grid__more {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--idb-wpe-color-accent, #0073aa);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.idb-wpe-post-grid__more:hover {
+  text-decoration: underline;
+}
+
+.idb-wpe-post-grid__empty {
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--idb-wpe-color-muted, #666666);
+}
+
+@media ( max-width: 1024px ) {
+  .idb-wpe-post-grid--layout-grid,
+  .idb-wpe-post-grid--layout-masonry {
+    --idb-wpe-post-grid-cols: 2 !important;
+  }
+}
+
+@media ( max-width: 640px ) {
+  .idb-wpe-post-grid--layout-grid,
+  .idb-wpe-post-grid--layout-masonry {
+    --idb-wpe-post-grid-cols: 1 !important;
+  }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-post-grid__card,
+  .idb-wpe-post-grid__img {
+    transition: none;
+  }
+  .idb-wpe-post-grid__card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .idb-wpe-post-grid__card:hover .idb-wpe-post-grid__img {
+    transform: none;
+  }
+}

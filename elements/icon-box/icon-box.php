@@ -79,6 +79,8 @@ function idb_wpe_icon_box_shortcode( $atts ) {
             'icon'   => '★',
             'title'  => '',
             'text'   => '',
+            'link'   => '',
+            'link_text' => '',
             'color'  => '',
             'size'   => 'md',     // sm, md, lg
             'align'  => 'left',   // left, center, right
@@ -87,12 +89,14 @@ function idb_wpe_icon_box_shortcode( $atts ) {
         'idb_wpe_icon_box'
     );
 
-    $icon   = wp_kses_post( $atts['icon'] );
-    $title  = wp_kses_post( $atts['title'] );
-    $text   = wp_kses_post( $atts['text'] );
-    $color  = sanitize_hex_color( $atts['color'] ) ?: '';
-    $size   = in_array( $atts['size'], array( 'sm', 'md', 'lg' ), true ) ? $atts['size'] : 'md';
-    $align  = in_array( $atts['align'], array( 'left', 'center', 'right' ), true ) ? $atts['align'] : 'left';
+    $icon      = wp_kses_post( $atts['icon'] );
+    $title     = wp_kses_post( $atts['title'] );
+    $text      = wp_kses_post( $atts['text'] );
+    $link      = esc_url_raw( $atts['link'] );
+    $link_text = wp_kses_post( $atts['link_text'] );
+    $color     = sanitize_hex_color( $atts['color'] ) ?: '';
+    $size      = in_array( $atts['size'], array( 'sm', 'md', 'lg' ), true ) ? $atts['size'] : 'md';
+    $align     = in_array( $atts['align'], array( 'left', 'center', 'right' ), true ) ? $atts['align'] : 'left';
 
     if ( ! idb_wpe_is_element_enabled( 'icon-box' ) ) {
         return '';
@@ -116,10 +120,19 @@ function idb_wpe_icon_box_shortcode( $atts ) {
         </div>
         <div class="idb-wpe-icon-box__content">
             <?php if ( $title ) : ?>
-                <h3 class="idb-wpe-icon-box__title"><?php echo $title; ?></h3>
+                <h3 class="idb-wpe-icon-box__title">
+                    <?php if ( $link && '' === $link_text ) : ?>
+                        <a class="idb-wpe-icon-box__title-link" href="<?php echo esc_url( $link ); ?>"><?php echo $title; ?></a>
+                    <?php else : ?>
+                        <?php echo $title; ?>
+                    <?php endif; ?>
+                </h3>
             <?php endif; ?>
             <?php if ( $text ) : ?>
                 <p class="idb-wpe-icon-box__text"><?php echo $text; ?></p>
+            <?php endif; ?>
+            <?php if ( $link && $link_text ) : ?>
+                <a class="idb-wpe-icon-box__link" href="<?php echo esc_url( $link ); ?>"><?php echo $link_text; ?></a>
             <?php endif; ?>
         </div>
     </div>

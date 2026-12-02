@@ -27,6 +27,26 @@ function idb_wpe_admin_menu() {
 }
 add_action( 'admin_menu', 'idb_wpe_admin_menu', 20 );
 
+/**
+ * โหลด JS Generator เฉพาะหน้า Admin ของปลั๊กอินนี้เท่านั้น
+ */
+function idb_wpe_admin_enqueue_generator( $hook_suffix ) {
+    if ( 'toplevel_page_idb-wp-elements' !== $hook_suffix ) {
+        return;
+    }
+
+    $js_path = IDB_WPE_DIR . 'core/assets/admin-generator.js';
+
+    wp_enqueue_script(
+        'idb-wpe-admin-generator',
+        IDB_WPE_URL . 'core/assets/admin-generator.js',
+        array(),
+        file_exists( $js_path ) ? filemtime( $js_path ) : IDB_WPE_VERSION,
+        true
+    );
+}
+add_action( 'admin_enqueue_scripts', 'idb_wpe_admin_enqueue_generator' );
+
 /* -------------------------------------------------
    2. ประมวลผลการบันทึกการตั้งค่า
    ------------------------------------------------- */
@@ -113,12 +133,16 @@ add_action( 'admin_init', 'idb_wpe_admin_maybe_save' );
    ------------------------------------------------- */
 function idb_wpe_get_all_element_slugs() {
     return array(
+        'icon'              => 'Icon',
         'icon-box'          => 'Icon Box',
         'image-box'         => 'Image Box',
         'button'            => 'Button',
         'logo-grid'         => 'Logo Grid',
         'pricing-table'     => 'Pricing Table',
         'statistics'        => 'Statistics',
+        'post-grid'         => 'Post Grid',
+        'image-grid'        => 'Image Grid',
+        'card-grid'         => 'Card Box Grid',
         'related-posts'     => 'Related Posts',
         'breadcrumb'        => 'Breadcrumb',
         'table-of-contents' => 'Table of Contents',
@@ -155,12 +179,16 @@ function idb_wpe_admin_page_render() {
 
     // ข้อมูล Shortcode reference สำหรับแสดงในหน้า admin
     $shortcode_reference = array(
-        'icon-box'          => array( 'idb_wpe_icon_box',          'ไอคอน + หัวข้อ + คำอธิบาย', '[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบาย" color="#0073aa" align="center"]' ),
+        'icon'              => array( 'idb_wpe_icon',              'ไอคอนเดี่ยวแบบเบา', '[idb_wpe_icon icon="★" size="lg" color="#0073aa"]' ),
+        'icon-box'          => array( 'idb_wpe_icon_box',          'ไอคอน + หัวข้อ + คำอธิบาย + ลิงก์', '[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบาย" link="https://example.com" link_text="อ่านต่อ" color="#0073aa" align="center"]' ),
         'image-box'         => array( 'idb_wpe_image_box',         'รูปภาพ + หัวข้อ + คำอธิบาย + ลิงก์', '[idb_wpe_image_box image="img.jpg" title="หัวข้อ" link="https://example.com" size="md"]' ),
         'button'            => array( 'idb_wpe_button',            'ปุ่มกดหลายรูปแบบ', '[idb_wpe_button text="อ่านต่อ" link="https://example.com" style="primary" size="lg" shape="pill"]' ),
         'logo-grid'         => array( 'idb_wpe_logo_grid',         'โลโก้หลายอันเรียงเป็นกริด', '[idb_wpe_logo_grid logos="a.png|แบรนด์A|https://a.com;b.png|แบรนด์B|https://b.com" cols="4" filter="grayscale" hover="color"]' ),
         'pricing-table'     => array( 'idb_wpe_pricing_table',     'ตารางราคาหลายแผน', '[idb_wpe_pricing_table plans="เบสิก|99|คำอธิบาย|เลือก|https://a.com;โปร|199|คำอธิบาย|เลือก|https://b.com" highlight="โปร" cols="3"]' ),
         'statistics'        => array( 'idb_wpe_statistics',        'สถิติแสดงตัวเลขใหญ่', '[idb_wpe_statistics stats="10|ปีประสบการณ์|500|โครงการ|99|ลูกค้าพึงพอใจ" cols="4"]' ),
+        'post-grid'         => array( 'idb_wpe_post_grid',         'Grid/Masonry บทความจาก WP_Query (รองรับ [idb_post_grid])', '[idb_wpe_post_grid layout="grid" columns="3" posts_per_page="6" category="news" aspect_ratio="4-3" show_image="yes" show_date="yes" show_excerpt="yes" read_more_text="อ่านต่อ"]' ),
+        'image-grid'        => array( 'idb_wpe_image_grid',        'แกลเลอรีรูปภาพจาก Attachment IDs', '[idb_wpe_image_grid ids="1,2,3,4" layout="grid" columns="3" size="medium_large" link="none" aspect_ratio="4-3"]' ),
+        'card-grid'         => array( 'idb_wpe_card_grid',         'การ์ดเนื้อหาที่กำหนดเอง (Grid/Masonry)', '[idb_wpe_card_grid layout="grid" columns="3" aspect_ratio="4-3"][idb_wpe_card_item image="img.jpg" icon="★" title="หัวข้อ" text="คำอธิบาย" link="https://example.com" link_text="อ่านต่อ"][/idb_wpe_card_grid]' ),
         'related-posts'     => array( 'idb_wpe_related_posts',     'บทความที่เกี่ยวข้อง (จากหมวดหมู่เดียวกัน)', '[idb_wpe_related_posts count="4" cols="4" excerpt_length="20"]' ),
         'breadcrumb'        => array( 'idb_wpe_breadcrumb',        'breadcrumb นำทางจากโครงสร้างหน้า/หมวดหมู่', '[idb_wpe_breadcrumb separator="›" show_home="yes" max_depth="5"]' ),
         'table-of-contents' => array( 'idb_wpe_toc',               'สารบัญจากหัวข้อ H2-H4 ในเนื้อหา', '[idb_wpe_toc levels="2,3" min_headings="2" title="สารบัญ" collapsible="yes"]' ),
@@ -283,6 +311,270 @@ function idb_wpe_admin_page_render() {
 
         <hr>
 
+        <h2><?php echo esc_html__( 'Shortcode Generator', 'idb-wp-elements' ); ?></h2>
+        <p><?php echo esc_html__( 'เลือก Element แล้วกรอกค่า ระบบจะสร้าง Shortcode ให้ทันที (ไม่มีการส่งข้อมูลไปเซิร์ฟเวอร์)', 'idb-wp-elements' ); ?></p>
+
+        <div class="idb-wpe-generator" id="idb-wpe-generator">
+            <div class="idb-wpe-gen-notice">
+                <strong><?php echo esc_html__( 'ขนาดภาพแนะนำ:', 'idb-wp-elements' ); ?></strong>
+                <?php echo esc_html__( '4:3 = 800×600 px (หรือ 1200×900 px), 16:9 = 1280×720 px, 1:1 = 800×800 px — ระบบลงทะเบียนขนาด 4:3 (800×600), 16:9 (1280×720) และ 1:1 (800×800) ไว้แล้ว', 'idb-wp-elements' ); ?>
+            </div>
+
+            <div class="idb-wpe-gen-field idb-wpe-gen-field--element">
+                <label for="idb-wpe-gen-element"><?php echo esc_html__( 'เลือก Element', 'idb-wp-elements' ); ?></label>
+                <select id="idb-wpe-gen-element" data-default="icon">
+                    <option value="icon">Icon</option>
+                    <option value="icon-box">Icon Box</option>
+                    <option value="post-grid">Post Grid</option>
+                    <option value="image-grid">Image Grid</option>
+                    <option value="card-grid">Card Box Grid</option>
+                </select>
+            </div>
+
+            <div class="idb-wpe-gen-group" data-element="icon">
+                <div class="idb-wpe-gen-grid">
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-icon">Icon</label>
+                        <input type="text" id="idb-wpe-gen-icon" data-attr="icon" data-default="★" value="★">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-icon-size">Size</label>
+                        <select id="idb-wpe-gen-icon-size" data-attr="size" data-default="md">
+                            <option value="sm">sm</option>
+                            <option value="md" selected>md</option>
+                            <option value="lg">lg</option>
+                            <option value="xl">xl</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-icon-color">Color (hex)</label>
+                        <input type="text" id="idb-wpe-gen-icon-color" data-attr="color" data-default="" placeholder="#0073aa">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-icon-link">Link</label>
+                        <input type="url" id="idb-wpe-gen-icon-link" data-attr="link" data-default="" placeholder="https://example.com">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-icon-label">Label (aria-label)</label>
+                        <input type="text" id="idb-wpe-gen-icon-label" data-attr="label" data-default="">
+                    </div>
+                </div>
+            </div>
+
+            <div class="idb-wpe-gen-group" data-element="icon-box">
+                <div class="idb-wpe-gen-grid">
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-box-icon">Icon</label>
+                        <input type="text" id="idb-wpe-gen-box-icon" data-attr="icon" data-default="★" value="★">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-box-title">Title</label>
+                        <input type="text" id="idb-wpe-gen-box-title" data-attr="title" data-default="หัวข้อ" value="หัวข้อ">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-box-text">Text</label>
+                        <input type="text" id="idb-wpe-gen-box-text" data-attr="text" data-default="คำอธิบาย" value="คำอธิบาย">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-box-link">Link</label>
+                        <input type="url" id="idb-wpe-gen-box-link" data-attr="link" data-default="" placeholder="https://example.com">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-box-link-text">Link Text</label>
+                        <input type="text" id="idb-wpe-gen-box-link-text" data-attr="link_text" data-default="อ่านต่อ">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-box-color">Color (hex)</label>
+                        <input type="text" id="idb-wpe-gen-box-color" data-attr="color" data-default="" placeholder="#0073aa">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-box-size">Size</label>
+                        <select id="idb-wpe-gen-box-size" data-attr="size" data-default="md">
+                            <option value="sm">sm</option>
+                            <option value="md" selected>md</option>
+                            <option value="lg">lg</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-box-align">Align</label>
+                        <select id="idb-wpe-gen-box-align" data-attr="align" data-default="left">
+                            <option value="left" selected>left</option>
+                            <option value="center">center</option>
+                            <option value="right">right</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="idb-wpe-gen-group" data-element="post-grid">
+                <div class="idb-wpe-gen-grid">
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-layout">Layout</label>
+                        <select id="idb-wpe-gen-pg-layout" data-attr="layout" data-default="grid">
+                            <option value="grid" selected>grid</option>
+                            <option value="masonry">masonry</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-columns">Columns</label>
+                        <input type="number" id="idb-wpe-gen-pg-columns" data-attr="columns" data-default="3" value="3" min="1" max="4">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-count">Posts per page</label>
+                        <input type="number" id="idb-wpe-gen-pg-count" data-attr="posts_per_page" data-default="6" value="6" min="1" max="24">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-category">Category (slug)</label>
+                        <input type="text" id="idb-wpe-gen-pg-category" data-attr="category" data-default="">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-orderby">Order by</label>
+                        <select id="idb-wpe-gen-pg-orderby" data-attr="orderby" data-default="date">
+                            <option value="date" selected>date</option>
+                            <option value="title">title</option>
+                            <option value="rand">rand</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-order">Order</label>
+                        <select id="idb-wpe-gen-pg-order" data-attr="order" data-default="DESC">
+                            <option value="DESC" selected>DESC</option>
+                            <option value="ASC">ASC</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-image">Show image</label>
+                        <select id="idb-wpe-gen-pg-image" data-attr="show_image" data-default="yes">
+                            <option value="yes" selected>yes</option>
+                            <option value="no">no</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-date">Show date</label>
+                        <select id="idb-wpe-gen-pg-date" data-attr="show_date" data-default="yes">
+                            <option value="yes" selected>yes</option>
+                            <option value="no">no</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-excerpt">Show excerpt</label>
+                        <select id="idb-wpe-gen-pg-excerpt" data-attr="show_excerpt" data-default="yes">
+                            <option value="yes" selected>yes</option>
+                            <option value="no">no</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-excerpt-length">Excerpt length</label>
+                        <input type="number" id="idb-wpe-gen-pg-excerpt-length" data-attr="excerpt_length" data-default="18" value="18" min="1" max="100">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-more">Read more text</label>
+                        <input type="text" id="idb-wpe-gen-pg-more" data-attr="read_more_text" data-default="อ่านต่อ" value="อ่านต่อ">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-pg-ratio">Aspect ratio</label>
+                        <select id="idb-wpe-gen-pg-ratio" data-attr="aspect_ratio" data-default="4-3">
+                            <option value="4-3" selected>4:3</option>
+                            <option value="16-9">16:9</option>
+                            <option value="1-1">1:1</option>
+                            <option value="auto">auto</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="idb-wpe-gen-group" data-element="image-grid">
+                <div class="idb-wpe-gen-grid">
+                    <div class="idb-wpe-gen-field idb-wpe-gen-field--wide">
+                        <label for="idb-wpe-gen-ig-ids">Attachment IDs (คั่นด้วย comma)</label>
+                        <input type="text" id="idb-wpe-gen-ig-ids" data-attr="ids" data-default="" placeholder="1,2,3,4">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-ig-layout">Layout</label>
+                        <select id="idb-wpe-gen-ig-layout" data-attr="layout" data-default="grid">
+                            <option value="grid" selected>grid</option>
+                            <option value="masonry">masonry</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-ig-columns">Columns</label>
+                        <input type="number" id="idb-wpe-gen-ig-columns" data-attr="columns" data-default="3" value="3" min="1" max="6">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-ig-size">Image size</label>
+                        <select id="idb-wpe-gen-ig-size" data-attr="size" data-default="medium_large">
+                            <option value="thumbnail">thumbnail</option>
+                            <option value="medium">medium</option>
+                            <option value="medium_large" selected>medium_large</option>
+                            <option value="large">large</option>
+                            <option value="full">full</option>
+                            <option value="idb_wpe_4x3">idb_wpe_4x3</option>
+                            <option value="idb_wpe_16x9">idb_wpe_16x9</option>
+                            <option value="idb_wpe_1x1">idb_wpe_1x1</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-ig-link">Link</label>
+                        <select id="idb-wpe-gen-ig-link" data-attr="link" data-default="none">
+                            <option value="none" selected>none</option>
+                            <option value="file">file</option>
+                            <option value="attachment">attachment</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-ig-ratio">Aspect ratio</label>
+                        <select id="idb-wpe-gen-ig-ratio" data-attr="aspect_ratio" data-default="4-3">
+                            <option value="4-3" selected>4:3</option>
+                            <option value="16-9">16:9</option>
+                            <option value="1-1">1:1</option>
+                            <option value="auto">auto</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="idb-wpe-gen-group" data-element="card-grid">
+                <div class="idb-wpe-gen-grid">
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-cg-layout">Layout</label>
+                        <select id="idb-wpe-gen-cg-layout" data-attr="layout" data-default="grid">
+                            <option value="grid" selected>grid</option>
+                            <option value="masonry">masonry</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-cg-columns">Columns</label>
+                        <input type="number" id="idb-wpe-gen-cg-columns" data-attr="columns" data-default="3" value="3" min="1" max="6">
+                    </div>
+                    <div class="idb-wpe-gen-field">
+                        <label for="idb-wpe-gen-cg-ratio">Aspect ratio</label>
+                        <select id="idb-wpe-gen-cg-ratio" data-attr="aspect_ratio" data-default="4-3">
+                            <option value="4-3" selected>4:3</option>
+                            <option value="16-9">16:9</option>
+                            <option value="1-1">1:1</option>
+                            <option value="auto">auto</option>
+                        </select>
+                    </div>
+                    <div class="idb-wpe-gen-field idb-wpe-gen-field--wide">
+                        <label for="idb-wpe-gen-cg-items">Card items (1 บรรทัด = 1 การ์ด)</label>
+                        <textarea id="idb-wpe-gen-cg-items" data-attr="items" data-default="/wp-content/uploads/service.jpg|★|ชื่อการ์ด|คำอธิบายการ์ด|https://example.com|อ่านต่อ" rows="5">/wp-content/uploads/service.jpg|★|ชื่อการ์ด|คำอธิบายการ์ด|https://example.com|อ่านต่อ</textarea>
+                        <p class="description">รูปแบบ: <code>image|icon|title|text|link|link_text</code></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="idb-wpe-gen-output">
+                <label for="idb-wpe-gen-output"><?php echo esc_html__( 'Shortcode ที่สร้าง', 'idb-wp-elements' ); ?></label>
+                <textarea id="idb-wpe-gen-output" rows="5" readonly></textarea>
+                <p>
+                    <button type="button" class="button button-primary" id="idb-wpe-gen-copy"><?php echo esc_html__( 'Copy', 'idb-wp-elements' ); ?></button>
+                    <button type="button" class="button" id="idb-wpe-gen-reset"><?php echo esc_html__( 'Reset', 'idb-wp-elements' ); ?></button>
+                </p>
+            </div>
+        </div>
+
+        <hr>
+
         <h2><?php echo esc_html__( 'รายการ Shortcode ตัวอย่าง', 'idb-wp-elements' ); ?></h2>
         <p><?php echo esc_html__( 'คัดลอก shortcode ด้านล่างไปวางในเนื้อหาหน้าหรือบทความได้ทันที', 'idb-wp-elements' ); ?></p>
 
@@ -352,6 +644,74 @@ function idb_wpe_admin_page_render() {
     .idb-wpe-status-warn {
         color: #b46546;
         font-weight: 600;
+    }
+
+    /* Shortcode Generator */
+    .idb-wpe-generator {
+        max-width: 980px;
+        margin-top: 1rem;
+        padding: 1rem 1.25rem;
+        background: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    .idb-wpe-gen-notice {
+        padding: 0.75rem 1rem;
+        margin-bottom: 1rem;
+        background: #fff;
+        border-left: 4px solid #0073aa;
+        box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+    .idb-wpe-gen-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin-bottom: 0.75rem;
+    }
+    .idb-wpe-gen-field label {
+        font-weight: 600;
+    }
+    .idb-wpe-gen-field input[type="text"],
+    .idb-wpe-gen-field input[type="url"],
+    .idb-wpe-gen-field input[type="number"],
+    .idb-wpe-gen-field select,
+    .idb-wpe-gen-field textarea,
+    .idb-wpe-gen-output textarea {
+        width: 100%;
+        max-width: 100%;
+        font-family: monospace;
+    }
+    .idb-wpe-gen-field--element {
+        max-width: 360px;
+    }
+    .idb-wpe-gen-field--wide {
+        grid-column: 1 / -1;
+    }
+    .idb-wpe-gen-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem 1rem;
+    }
+    .idb-wpe-gen-group {
+        display: none;
+    }
+    .idb-wpe-gen-group.is-active {
+        display: block;
+    }
+    .idb-wpe-gen-output {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #ddd;
+    }
+    .idb-wpe-gen-output label {
+        display: block;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
+    }
+    @media ( max-width: 782px ) {
+        .idb-wpe-gen-grid {
+            grid-template-columns: 1fr;
+        }
     }
     </style>
 

@@ -30,7 +30,19 @@ class IDB_WP_Elements_Core {
         // 4. Shortcode ตัวกลางสำหรับ Elements ใหม่ (เช่น [idb_wpe_element name="icon-box"])
         add_shortcode( 'idb_wpe_element', array( $this, 'render_element_shortcode' ) );
 
-        // 5. หน้า Admin Settings (Phase 4) ลงทะเบียนใน core/admin.php
+        // 5. ลงทะเบียนขนาดภาพที่แนะนำ (ใช้กับ Post Grid / Image Grid / Card Grid)
+        add_action( 'after_setup_theme', array( $this, 'register_image_sizes' ) );
+
+        // 6. หน้า Admin Settings (Phase 4) ลงทะเบียนใน core/admin.php
+    }
+
+    /**
+     * ลงทะเบียนขนาดภาพที่แนะนำสำหรับ Element ที่มีรูปภาพ
+     */
+    public function register_image_sizes() {
+        add_image_size( 'idb_wpe_4x3', 800, 600, true );
+        add_image_size( 'idb_wpe_16x9', 1280, 720, true );
+        add_image_size( 'idb_wpe_1x1', 800, 800, true );
     }
 
     /**
@@ -150,6 +162,62 @@ if ( ! function_exists( 'idb_wpe_sanitize_bool' ) ) {
         }
 
         return $default;
+    }
+}
+
+/**
+ * ทำความสะอาดค่าสัดส่วนภาพ: 4-3 | 16-9 | 1-1 | auto
+ */
+if ( ! function_exists( 'idb_wpe_sanitize_aspect_ratio' ) ) {
+    function idb_wpe_sanitize_aspect_ratio( $value, $default = '4-3' ) {
+        $value = strtolower( trim( (string) $value ) );
+        $value = str_replace( ':', '-', $value );
+
+        return in_array( $value, array( '4-3', '16-9', '1-1', 'auto' ), true ) ? $value : $default;
+    }
+}
+
+/**
+ * แปลงค่าสัดส่วนภาพเป็นค่า CSS aspect-ratio
+ */
+if ( ! function_exists( 'idb_wpe_aspect_ratio_css' ) ) {
+    function idb_wpe_aspect_ratio_css( $ratio ) {
+        $ratio = idb_wpe_sanitize_aspect_ratio( $ratio );
+
+        return 'auto' === $ratio ? 'auto' : str_replace( '-', ' / ', $ratio );
+    }
+}
+
+/**
+ * เลือกขนาดภาพที่ตรงกับสัดส่วนภาพ
+ */
+if ( ! function_exists( 'idb_wpe_image_size_for_ratio' ) ) {
+    function idb_wpe_image_size_for_ratio( $ratio ) {
+        $ratio = idb_wpe_sanitize_aspect_ratio( $ratio );
+
+        $sizes = array(
+            '4-3'  => 'idb_wpe_4x3',
+            '16-9' => 'idb_wpe_16x9',
+            '1-1'  => 'idb_wpe_1x1',
+            'auto' => 'large',
+        );
+
+        return isset( $sizes[ $ratio ] ) ? $sizes[ $ratio ] : 'idb_wpe_4x3';
+    }
+}
+
+/**
+ * จำกัดจำนวนคอลัมน์
+ */
+if ( ! function_exists( 'idb_wpe_sanitize_columns' ) ) {
+    function idb_wpe_sanitize_columns( $value, $default = 3, $min = 1, $max = 6 ) {
+        $value = absint( $value );
+
+        if ( $value < $min || $value > $max ) {
+            return $default;
+        }
+
+        return $value;
     }
 }
 

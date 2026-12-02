@@ -195,3 +195,80 @@
     --idb-wpe-spacing: 0.75rem;
   }
 }
+
+/* -------------------------------------------------
+   5. Element roots (Icon / Post Grid / Image Grid / Card Grid)
+   ------------------------------------------------- */
+:where(
+  .idb-wpe-icon,
+  .idb-wpe-post-grid,
+  .idb-wpe-image-grid,
+  .idb-wpe-card-grid
+),
+:where(
+  .idb-wpe-icon,
+  .idb-wpe-post-grid,
+  .idb-wpe-image-grid,
+  .idb-wpe-card-grid
+) *,
+:where(
+  .idb-wpe-icon,
+  .idb-wpe-post-grid,
+  .idb-wpe-image-grid,
+  .idb-wpe-card-grid
+) *::before,
+:where(
+  .idb-wpe-icon,
+  .idb-wpe-post-grid,
+  .idb-wpe-image-grid,
+  .idb-wpe-card-grid
+) *::after {
+  box-sizing: border-box;
+}
+
+:where(
+  .idb-wpe-post-grid,
+  .idb-wpe-image-grid,
+  .idb-wpe-card-grid
+) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dd, dt, blockquote, figure, pre) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(
+  .idb-wpe-icon,
+  .idb-wpe-post-grid,
+  .idb-wpe-image-grid,
+  .idb-wpe-card-grid
+) {
+  --idb-wpe-font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Sarabun', 'Prompt', 'Tahoma', sans-serif;
+  --idb-wpe-color-text: var(--wp--preset--color--contrast, #1a1a1a);
+  --idb-wpe-color-muted: var(--wp--preset--color--contrast-secondary, #666666);
+  --idb-wpe-color-bg: var(--wp--preset--color--base, #ffffff);
+  --idb-wpe-color-border: var(--wp--preset--color--tertiary, #e2e2e2);
+  --idb-wpe-color-accent: var(--wp--preset--color--primary, #0073aa);
+  --idb-wpe-radius: 8px;
+  --idb-wpe-spacing: 1rem;
+}
+
+@media ( max-width: 1024px ) {
+  :where(
+    .idb-wpe-icon,
+    .idb-wpe-post-grid,
+    .idb-wpe-image-grid,
+    .idb-wpe-card-grid
+  ) {
+    --idb-wpe-spacing: 0.875rem;
+  }
+}
+
+@media ( max-width: 640px ) {
+  :where(
+    .idb-wpe-icon,
+    .idb-wpe-post-grid,
+    .idb-wpe-image-grid,
+    .idb-wpe-card-grid
+  ) {
+    --idb-wpe-spacing: 0.75rem;
+  }
+}

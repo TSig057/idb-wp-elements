@@ -1,0 +1,45 @@
+/*
+ * IDB WP Elements – Icon (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-icon-
+ */
+
+.idb-wpe-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: var(--idb-wpe-icon-color, var(--idb-wpe-color-accent, #0073aa));
+  text-decoration: none;
+  vertical-align: middle;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.idb-wpe-icon__glyph {
+  display: inline-block;
+  line-height: 1;
+}
+
+.idb-wpe-icon--size-sm .idb-wpe-icon__glyph { font-size: 1rem; }
+.idb-wpe-icon--size-md .idb-wpe-icon__glyph { font-size: 1.5rem; }
+.idb-wpe-icon--size-lg .idb-wpe-icon__glyph { font-size: 2rem; }
+.idb-wpe-icon--size-xl .idb-wpe-icon__glyph { font-size: 2.75rem; }
+
+.idb-wpe-icon--link:hover {
+  color: var(--idb-wpe-icon-color, var(--idb-wpe-color-accent, #0073aa));
+  transform: translateY(-1px);
+}
+
+.idb-wpe-icon--link:focus-visible {
+  outline: 2px solid var(--idb-wpe-color-accent, #0073aa);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-icon {
+    transition: none;
+  }
+  .idb-wpe-icon--link:hover {
+    transform: none;
+  }
+}

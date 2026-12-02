@@ -7,7 +7,7 @@
 
 ## 1. ภาพรวม
 
-IDB WP Elements รวม Website Elements ที่ใช้งานจริงไว้ในปลั๊กอินเดียว (13 Elements)
+IDB WP Elements รวม Website Elements ที่ใช้งานจริงไว้ในปลั๊กอินเดียว (17 Elements)
 ทุก Element สามารถนำกลับมาใช้ซ้ำได้หลายหน้าผ่าน **Shortcode** โหลด Asset (CSS/JS) เฉพาะหน้าที่มีการใช้งานจริงเท่านั้น รองรับ Responsive Design (Desktop, Tablet, Mobile)
 
 | รายการ | รายละเอียด |
@@ -17,7 +17,7 @@ IDB WP Elements รวม Website Elements ที่ใช้งานจริ�
 | **เวอร์ชัน** | 2.0.1 |
 | **Text Domain** | `idb-wp-elements` |
 | **CSS Prefix** | `idb-wpe-` (ทุก Element ใหม่) |
-| **Post Grid เดิม** | ถูกลบออกตามความประสงค์ของผู้ใช้แล้ว (สำรองข้อมูลไว้ภายนอก) |
+| **Post Grid เดิม (legacy)** | ถูกลบออกตามความประสงค์ของผู้ใช้แล้ว (สำรองข้อมูลไว้ภายนอก) — ใช้ Post Grid ใหม่ในหัวข้อ 4.16 แทน |
 
 ---
 
@@ -36,19 +36,23 @@ IDB WP Elements รวม Website Elements ที่ใช้งานจริ�
 
 | # | Element | Shortcode | ประเภท | คุณสมบัติหลัก |
 |---|---------|-----------|--------|----------------|
-| 1 | Icon Box | `[idb_wpe_icon_box]` | Pure CSS | ไอคอน + หัวข้อ + คำอธิบาย, ปรับสี/ขนาด/จัดแนว |
-| 3 | Image Box | `[idb_wpe_image_box]` | Pure CSS | รูปภาพ + หัวข้อ + คำอธิบาย + ลิงก์, รองรับ URL / attachment ID |
-| 4 | Button | `[idb_wpe_button]` | Pure CSS | ปุ่มกดหลายรูปแบบ (primary/secondary/outline/ghost/link), ขนาด, รูปทรง |
-| 5 | Logo Grid | `[idb_wpe_logo_grid]` | Pure CSS | โลโก้หลายอันเรียงเป็นกริด, กรองสี, เอฟเฟกต์เมื่อชี้ |
-| 6 | Pricing Table | `[idb_wpe_pricing_table]` | Pure CSS | ตารางราคาหลายแผน, แผนแนะนำ, ปุ่มเลือกแผน |
-| 7 | Statistics | `[idb_wpe_statistics]` | Pure CSS | สถิติแสดงตัวเลขใหญ่ + คำอธิบาย |
-| 8 | Related Posts | `[idb_wpe_related_posts]` | WP_Query | บทความที่เกี่ยวข้องจากหมวดหมู่เดียวกับโพสต์ปัจจุบัน |
-| 9 | Breadcrumb | `[idb_wpe_breadcrumb]` | WordPress Structure | breadcrumb นำทางจากโครงสร้างหน้า/หมวดหมู่ |
-| 10 | Table of Contents | `[idb_wpe_toc]` | Content Parsing | สารบัญจากหัวข้อ H2-H4 ในเนื้อหา, สร้าง anchor link อัตโนมัติ |
-| 11 | Tabs | `[idb_wpe_tabs]` | Vanilla JS | สลับเนื้อหาเป็นแท็บ, รองรับแป้นพิมพ์ + ARIA |
-| 12 | Modal Popup | `[idb_wpe_modal_popup]` | Vanilla JS | หน้าต่างโพลอัปแบบโต้ตอบ, ปิดเมื่อกด Esc / คลิกนอกกรอบ |
-| 13 | Copy to Clipboard | `[idb_wpe_copy_to_clipboard]` | Vanilla JS | ปุ่มคัดลอกข้อความไปคลิปบอร์ดผ่าน Clipboard API |
-| 14 | Image Slider | `[idb_wpe_image_slider]` | Vanilla JS | คารูเซลรูปภาพ, autoplay, จุดนำทาง, ปุ่มก่อน/ถัดไป, สัมผัสบนมือถือ |
+| 1 | Icon Box | `[idb_wpe_icon_box]` | Pure CSS | ไอคอน + หัวข้อ + คำอธิบาย + ลิงก์, ปรับสี/ขนาด/จัดแนว |
+| 2 | Image Box | `[idb_wpe_image_box]` | Pure CSS | รูปภาพ + หัวข้อ + คำอธิบาย + ลิงก์, รองรับ URL / attachment ID |
+| 3 | Button | `[idb_wpe_button]` | Pure CSS | ปุ่มกดหลายรูปแบบ (primary/secondary/outline/ghost/link), ขนาด, รูปทรง |
+| 4 | Logo Grid | `[idb_wpe_logo_grid]` | Pure CSS | โลโก้หลายอันเรียงเป็นกริด, กรองสี, เอฟเฟกต์เมื่อชี้ |
+| 5 | Pricing Table | `[idb_wpe_pricing_table]` | Pure CSS | ตารางราคาหลายแผน, แผนแนะนำ, ปุ่มเลือกแผน |
+| 6 | Statistics | `[idb_wpe_statistics]` | Pure CSS | สถิติแสดงตัวเลขใหญ่ + คำอธิบาย |
+| 7 | Related Posts | `[idb_wpe_related_posts]` | WP_Query | บทความที่เกี่ยวข้องจากหมวดหมู่เดียวกับโพสต์ปัจจุบัน |
+| 8 | Breadcrumb | `[idb_wpe_breadcrumb]` | WordPress Structure | breadcrumb นำทางจากโครงสร้างหน้า/หมวดหมู่ |
+| 9 | Table of Contents | `[idb_wpe_toc]` | Content Parsing | สารบัญจากหัวข้อ H2-H4 ในเนื้อหา, สร้าง anchor link อัตโนมัติ |
+| 10 | Tabs | `[idb_wpe_tabs]` | Vanilla JS | สลับเนื้อหาเป็นแท็บ, รองรับแป้นพิมพ์ + ARIA |
+| 11 | Modal Popup | `[idb_wpe_modal_popup]` | Vanilla JS | หน้าต่างโพลอัปแบบโต้ตอบ, ปิดเมื่อกด Esc / คลิกนอกกรอบ |
+| 12 | Copy to Clipboard | `[idb_wpe_copy_to_clipboard]` | Vanilla JS | ปุ่มคัดลอกข้อความไปคลิปบอร์ดผ่าน Clipboard API |
+| 13 | Image Slider | `[idb_wpe_image_slider]` | Vanilla JS | คารูเซลรูปภาพ, autoplay, จุดนำทาง, ปุ่มก่อน/ถัดไป, สัมผัสบนมือถือ |
+| 14 | Icon | `[idb_wpe_icon]` | Pure CSS | ไอคอนเดี่ยวแบบเบา ไม่โหลด Font Library |
+| 15 | Post Grid | `[idb_wpe_post_grid]` / `[idb_post_grid]` | WP_Query | Grid/Masonry บทความ พร้อมรูปสัดส่วน 4:3 |
+| 16 | Image Grid | `[idb_wpe_image_grid]` | Attachment IDs | แกลเลอรีรูปภาพ Grid/Masonry |
+| 17 | Card Box Grid | `[idb_wpe_card_grid]` + `[idb_wpe_card_item]` | Nested Shortcode | การ์ดเนื้อหาที่กำหนดเอง Grid/Masonry |
 
 ---
 
@@ -294,6 +298,129 @@ breadcrumb นำทางจากโครงสร้างหน้า/ห�
 
 ---
 
+### 4.15 Icon — `[idb_wpe_icon]`
+
+ไอคอนเดี่ยวแบบเบา ใช้ข้อความ/อักขระ/Emoji โดยไม่โหลด Font Library ภายนอก
+
+```
+[idb_wpe_icon icon="★" size="lg" color="#0073aa" link="https://example.com" label="ไปหน้าบริการ"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `icon` | ข้อความ / อักขระ | `★` | ไอคอนที่แสดง |
+| `size` | `sm`, `md`, `lg`, `xl` | `md` | ขนาดไอคอน |
+| `color` | hex color | `''` | สีไอคอน |
+| `link` | URL | `''` | ห่อไอคอนด้วยลิงก์ |
+| `label` | ข้อความ | `''` | `aria-label` สำหรับ Screen Reader |
+
+---
+
+### 4.16 Post Grid — `[idb_wpe_post_grid]` / `[idb_post_grid]`
+
+แสดงรายการบทความด้วย `WP_Query` รองรับ Grid และ Masonry พร้อมกรอบรูปสัดส่วนมาตรฐาน
+
+```
+[idb_wpe_post_grid layout="grid" columns="3" posts_per_page="6" category="news" aspect_ratio="4-3" show_image="yes" show_date="yes" show_excerpt="yes" read_more_text="อ่านต่อ"]
+```
+
+หรือใช้ Shortcode เดิม:
+
+```
+[idb_post_grid layout="masonry" columns="3" posts_per_page="8" aspect_ratio="auto"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `layout` | `grid`, `masonry` | `grid` | รูปแบบการจัดวาง |
+| `columns` | 1–4 | `3` | จำนวนคอลัมน์ |
+| `posts_per_page` | 1–24 | `6` | จำนวนบทความ |
+| `category` | slug หรือ ID | `''` | กรองตามหมวดหมู่ |
+| `orderby` | `date`, `title`, `rand` | `date` | ลำดับการเรียง |
+| `order` | `ASC`, `DESC` | `DESC` | ทิศทางการเรียง |
+| `show_image` | `yes`, `no` | `yes` | แสดงรูปเด่น |
+| `show_date` | `yes`, `no` | `yes` | แสดงวันที่ |
+| `show_excerpt` | `yes`, `no` | `yes` | แสดงคำโปรย |
+| `excerpt_length` | 1–100 | `18` | จำนวนคำของคำโปรย |
+| `read_more_text` | ข้อความ | `อ่านต่อ` | ข้อความลิงก์อ่านต่อ (เว้นว่างเพื่อซ่อน) |
+| `aspect_ratio` | `4-3`, `16-9`, `1-1`, `auto` | `4-3` | สัดส่วนกรอบรูป |
+
+> ใช้ `aspect_ratio="auto"` คู่กับ `layout="masonry"` เมื่อต้องการให้รูปแสดงความสูงตามธรรมชาติ
+> ค่าเริ่มต้น `4-3` ใช้ขนาดภาพ `idb_wpe_4x3` (800×600 px)
+
+---
+
+### 4.17 Image Grid — `[idb_wpe_image_grid]`
+
+แกลเลอรีรูปภาพจาก Attachment IDs รองรับ Grid / Masonry และการลิงก์รูป
+
+```
+[idb_wpe_image_grid ids="1,2,3,4" layout="grid" columns="3" size="medium_large" link="none" aspect_ratio="4-3"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `ids` | Attachment IDs คั่นด้วย comma/space | `''` | รายการรูปภาพ |
+| `layout` | `grid`, `masonry` | `grid` | รูปแบบการจัดวาง |
+| `columns` | 1–6 | `3` | จำนวนคอลัมน์ |
+| `size` | `thumbnail`, `medium`, `medium_large`, `large`, `full`, `idb_wpe_4x3`, `idb_wpe_16x9`, `idb_wpe_1x1` | `medium_large` | ขนาดรูป |
+| `link` | `none`, `file`, `attachment` | `none` | ลิงก์ไปไฟล์จริงหรือหน้า Attachment |
+| `aspect_ratio` | `4-3`, `16-9`, `1-1`, `auto` | `4-3` | สัดส่วนกรอบรูป |
+
+---
+
+### 4.18 Card Box Grid — `[idb_wpe_card_grid]` + `[idb_wpe_card_item]`
+
+การ์ดเนื้อหาที่กำหนดรูป/ไอคอน/หัวข้อ/คำอธิบาย/ลิงก์เอง ใช้ Shortcode ซ้อนกัน
+
+```
+[idb_wpe_card_grid layout="grid" columns="3" aspect_ratio="4-3"]
+[idb_wpe_card_item image="1" icon="★" title="ชื่อการ์ด" text="คำอธิบายการ์ด" link="https://example.com" link_text="อ่านต่อ"]
+[idb_wpe_card_item image="2" icon="◆" title="การ์ดที่ 2" text="คำอธิบายการ์ดที่ 2" link="https://example.com" link_text="ดูรายละเอียด"]
+[/idb_wpe_card_grid]
+```
+
+**Parent — `[idb_wpe_card_grid]`**
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `layout` | `grid`, `masonry` | `grid` | รูปแบบการจัดวาง |
+| `columns` | 1–6 | `3` | จำนวนคอลัมน์ |
+| `aspect_ratio` | `4-3`, `16-9`, `1-1`, `auto` | `4-3` | สัดส่วนกรอบรูปของการ์ด |
+
+**Child — `[idb_wpe_card_item]`**
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `image` | URL หรือ Attachment ID | `''` | รูปการ์ด |
+| `image_size` | ชื่อขนาดภาพ WordPress | `medium_large` | ขนาดรูปการ์ด |
+| `icon` | ข้อความ / อักขระ | `''` | ไอคอนเหนือหัวข้อ |
+| `title` | ข้อความ | `''` | หัวข้อการ์ด |
+| `text` | ข้อความ | `''` | คำอธิบาย |
+| `link` | URL | `''` | ลิงก์ของการ์ด |
+| `link_text` | ข้อความ | `อ่านต่อ` | ข้อความลิงก์ (เว้นว่างเพื่อให้หัวข้อเป็นลิงก์) |
+
+> ต้องวาง `[idb_wpe_card_item]` ไว้ภายใน `[idb_wpe_card_grid]...[/idb_wpe_card_grid]` เท่านั้น
+> รองรับ `layout="masonry"` และ `aspect_ratio="auto"`
+
+---
+
+### 4.19 ขนาดภาพแนะนำ (Image Sizes)
+
+ปลั๊กอินลงทะเบียนขนาดภาพต่อไปนี้ให้อัตโนมัติเมื่อเปิดใช้งาน:
+
+| สัดส่วน | Attribute | ขนาดที่ลงทะเบียน | ขนาดไฟล์ต้นฉบับแนะนำ |
+|---------|-----------|------------------|------------------------|
+| 4:3 | `aspect_ratio="4-3"` | `idb_wpe_4x3` = 800×600 px (crop) | 800×600 px หรือ 1200×900 px |
+| 16:9 | `aspect_ratio="16-9"` | `idb_wpe_16x9` = 1280×720 px (crop) | 1280×720 px ขึ้นไป |
+| 1:1 | `aspect_ratio="1-1"` | `idb_wpe_1x1` = 800×800 px (crop) | 800×800 px ขึ้นไป |
+| auto | `aspect_ratio="auto"` | ใช้ขนาด `large` / ภาพต้นฉบับ | ความสูงตามธรรมชาติ |
+
+> หากเว็บไซต์มีรูปภาพอัปโหลดอยู่ก่อนติดตั้ง/อัปเดตปลั๊กอิน ควร Regenerate Thumbnails เพื่อให้มีไฟล์ขนาดใหม่
+> กรอบรูปใช้ `aspect-ratio` + `overflow: hidden` และ `<img>` ใช้ `width:100%; height:100%; object-fit:cover; display:block` เพื่อกันภาพบิด/ล้นกรอบ
+
+---
+
 ## 5. การใช้ในไฟล์ Theme (do_shortcode)
 
 ```php
@@ -319,11 +446,18 @@ echo do_shortcode( '[idb_wpe_tabs tabs="แท็บที่ 1|เนื้อ�
 เมนู **IDB WP Elements** (ระดับบนในแถบเมนูด้านซ้าย) ประกอบด้วย:
 
 ### 6.1 เปิด/ปิดการใช้งาน Elements
-- ตารางแสดง Element ทั้ง 13 ตัว พร้อม checkbox เปิด/ปิด
+- ตารางแสดง Element ทั้ง 17 ตัว พร้อม checkbox เปิด/ปิด
 - ถ้าปิด Element ใด จะไม่โหลด CSS/JS ของ Element นั้น และ shortcode จะไม่แสดงผลบนหน้าเว็บ
 - ค่าเริ่มต้น: เปิดใช้งานทุก Element
 
-### 6.2 การตั้งค่าอัปเดตผ่าน Git Repository (Phase 5)
+### 6.2 Shortcode Generator
+- เลือก Element ได้ 5 ตัว: Icon, Icon Box, Post Grid, Image Grid, Card Box Grid
+- กรอกค่าแล้วระบบสร้าง Shortcode สด ๆ ด้วย Vanilla JS (ไม่มีการส่ง AJAX)
+- มีปุ่ม **Copy** และ **Reset**
+- JS ของ Generator โหลดเฉพาะหน้า Admin ของปลั๊กอินนี้เท่านั้น
+- แสดงขนาดภาพแนะนำ: 4:3 = 800×600 px (หรือ 1200×900 px), 16:9 = 1280×720 px, 1:1 = 800×800 px
+
+### 6.3 การตั้งค่าอัปเดตผ่าน Git Repository (Phase 5)
 ระบุข้อมูล Git Repository ของปลั๊กอินเพื่อรับการแจ้งเตือนเวอร์ชันใหม่และอัปเดตผ่านหน้า Plugins ของ WordPress ได้โดยตรง
 
 | ฟิลด์ | หมายเหตุ |
@@ -334,7 +468,7 @@ echo do_shortcode( '[idb_wpe_tabs tabs="แท็บที่ 1|เนื้อ�
 
 หลังบันทึก ปลั๊กอินจะเช็กเวอร์ชันจาก GitHub Releases API และแจ้งอัปเดตในหน้า Plugins อัตโนมัติ
 
-### 6.3 รายการ Shortcode ตัวอย่าง
+### 6.4 รายการ Shortcode ตัวอย่าง
 แสดงรายการ shortcode ทั้งหมดพร้อมปุ่มคัดลอก สามารถคัดลอกไปวางในเนื้อหาหน้าหรือบทความได้ทันที
 
 ---
@@ -395,18 +529,24 @@ IDB WP Elements/
 │   ├── core-loader.php              ← Core Loader (จัดการ Shortcode + Conditional Asset Loading)
 │   ├── admin.php                    ← หน้าเมนู IDB WP Elements (Phase 4 + Phase 5 Git settings)
 │   ├── updater.php                  ← Git Updater (เช็กเวอร์ชันจาก GitHub Releases API)
+│   ├── assets/
+│   │   └── admin-generator.js       ← Shortcode Generator (โหลดเฉพาะหน้า Admin)
 │   └── index.php                    ← Security
 ├── elements/
 │   ├── index.php                    ← Security
 │   ├── assets/
 │   │   ├── idb-wpe-base.css         ← Shared Base CSS (ตัวแปร CSS, box-sizing, responsive base)
 │   │   └── index.php                ← Security
+│   ├── icon/                        ← ไอคอนเดี่ยว
 │   ├── icon-box/                    ← Phase 1
 │   ├── image-box/                   ← Phase 1
 │   ├── button/                      ← Phase 1
 │   ├── logo-grid/                   ← Phase 1
 │   ├── pricing-table/               ← Phase 1
 │   ├── statistics/                  ← Phase 1
+│   ├── post-grid/                   ← Post Grid / Masonry
+│   ├── card-grid/                   ← Card Box Grid / Masonry
+│   ├── image-grid/                  ← Image Grid / Masonry
 │   ├── related-posts/               ← Phase 2
 │   ├── breadcrumb/                  ← Phase 2
 │   ├── table-of-contents/           ← Phase 2
