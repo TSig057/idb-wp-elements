@@ -1,0 +1,119 @@
+/*
+ * IDB WP Elements – Logo Grid (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-logo-grid- | ไม่ใช้ JS
+ */
+
+/* -------------------------------------------------
+   1. Base grid container
+   ------------------------------------------------- */
+.idb-wpe-logo-grid {
+  display: grid;
+  grid-template-columns: repeat( auto-fit, minmax( 0, 1fr ) );
+  gap: var(--idb-wpe-logo-grid-gap, 24px);
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* กำหนดจำนวนคอลัมน์ผ่าน inline style variable */
+.idb-wpe-logo-grid {
+  grid-template-columns: repeat( var(--idb-wpe-logo-grid-cols, 4), 1fr );
+}
+
+/* -------------------------------------------------
+   2. Logo item
+   ------------------------------------------------- */
+.idb-wpe-logo-grid__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+}
+
+.idb-wpe-logo-grid__link {
+  display: inline-block;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.idb-wpe-logo-grid__img {
+  display: block;
+  max-width: var(--idb-wpe-logo-grid-max-w, 180px);
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  filter: var(--idb-wpe-logo-grid-filter, grayscale(100%));
+  opacity: 0.6;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* -------------------------------------------------
+   3. Filter variants
+   ------------------------------------------------- */
+.idb-wpe-logo-grid[style*="--idb-wpe-logo-grid-filter:none"] .idb-wpe-logo-grid__img {
+  filter: none;
+  opacity: 1;
+}
+
+.idb-wpe-logo-grid[style*="--idb-wpe-logo-grid-filter:invert"] .idb-wpe-logo-grid__img {
+  filter: invert(1);
+}
+
+.idb-wpe-logo-grid[style*="--idb-wpe-logo-grid-filter:sepia"] .idb-wpe-logo-grid__img {
+  filter: sepia(1);
+}
+
+/* -------------------------------------------------
+   4. Hover effects
+   ------------------------------------------------- */
+.idb-wpe-logo-grid[style*="--idb-wpe-logo-grid-hover:color"] .idb-wpe-logo-grid__img:hover {
+  filter: none;
+  opacity: 1;
+}
+
+.idb-wpe-logo-grid[style*="--idb-wpe-logo-grid-hover:scale"] .idb-wpe-logo-grid__img:hover {
+  transform: scale( 1.15 );
+  filter: none;
+  opacity: 1;
+}
+
+.idb-wpe-logo-grid[style*="--idb-wpe-logo-grid-hover:opacity"] .idb-wpe-logo-grid__img:hover {
+  opacity: 1;
+}
+
+/* -------------------------------------------------
+   5. Responsive – แท็บเล็ต / มือถือ
+   ------------------------------------------------- */
+@media ( max-width: 1024px ) {
+  .idb-wpe-logo-grid {
+    --idb-wpe-logo-grid-cols: 3 !important;
+    --idb-wpe-logo-grid-gap: 20px !important;
+  }
+}
+
+@media ( max-width: 640px ) {
+  .idb-wpe-logo-grid {
+    --idb-wpe-logo-grid-cols: 2 !important;
+    --idb-wpe-logo-grid-gap: 16px !important;
+    --idb-wpe-logo-grid-max-w: 140px !important;
+  }
+}
+
+@media ( max-width: 380px ) {
+  .idb-wpe-logo-grid {
+    --idb-wpe-logo-grid-cols: 2 !important;
+    --idb-wpe-logo-grid-gap: 12px !important;
+    --idb-wpe-logo-grid-max-w: 100px !important;
+  }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-logo-grid__img,
+  .idb-wpe-logo-grid__link {
+    transition: none;
+  }
+  .idb-wpe-logo-grid__img:hover {
+    transform: none;
+  }
+}

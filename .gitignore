@@ -1,0 +1,34 @@
+# ============================================================
+# IDB WP Elements — public repository rules
+# ============================================================
+
+# Internal documents (spec, progress notes, handoff, notes) must NOT be published.
+# Only README.md and the public usage guide are allowed.
+*.md
+!README.md
+!IDB-WP-Elements-USAGE.md
+
+# Archives / release packages
+*.zip
+*.tar.gz
+*.7z
+
+# Dependencies / build output
+node_modules/
+vendor/
+dist/
+build/
+
+# Local environment / secrets
+.env
+.env.*
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,49 @@
+/*
+ * IDB WP Elements – Breadcrumb (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-breadcrumb- | ไม่ใช้ JS
+ */
+
+.idb-wpe-breadcrumb {
+  font-size: 0.875rem;
+  color: var(--idb-wpe-color-muted, #666666);
+  margin-bottom: var(--idb-wpe-spacing, 1rem);
+}
+
+.idb-wpe-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.idb-wpe-breadcrumb__item {
+  display: flex;
+  align-items: center;
+}
+
+.idb-wpe-breadcrumb__link {
+  color: var(--idb-wpe-color-accent, #0073aa);
+  text-decoration: none;
+}
+
+.idb-wpe-breadcrumb__link:hover {
+  text-decoration: underline;
+}
+
+.idb-wpe-breadcrumb__separator {
+  margin: 0 0.25rem;
+  color: var(--idb-wpe-color-muted, #666666);
+}
+
+.idb-wpe-breadcrumb__current {
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  font-weight: 600;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-breadcrumb__link {
+    transition: none;
+  }
+}

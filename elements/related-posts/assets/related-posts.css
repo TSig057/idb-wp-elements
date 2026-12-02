@@ -1,0 +1,151 @@
+/*
+ * IDB WP Elements – Related Posts (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-related-posts- | ไม่ใช้ JS
+ */
+
+/* -------------------------------------------------
+   1. Base container
+   ------------------------------------------------- */
+.idb-wpe-related-posts {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* -------------------------------------------------
+   2. Grid layout
+   ------------------------------------------------- */
+.idb-wpe-related-posts__grid {
+  display: grid;
+  grid-template-columns: repeat( var(--idb-wpe-related-cols, 3), 1fr );
+  gap: var(--idb-wpe-spacing, 1rem);
+  width: 100%;
+}
+
+/* -------------------------------------------------
+   3. Related card
+   ------------------------------------------------- */
+.idb-wpe-related-posts__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  border-radius: var(--idb-wpe-radius, 8px);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.idb-wpe-related-posts__card:hover {
+  transform: translateY( -2px );
+  box-shadow: 0 8px 20px color-mix( in srgb, #000000 10%, transparent );
+}
+
+/* -------------------------------------------------
+   4. Thumbnail image
+   ------------------------------------------------- */
+.idb-wpe-related-posts__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  line-height: 0;
+  background: color-mix( in srgb, #000000 6%, #ffffff );
+}
+
+.idb-wpe-related-posts__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.idb-wpe-related-posts__card:hover .idb-wpe-related-posts__img {
+  transform: scale( 1.04 );
+}
+
+/* -------------------------------------------------
+   5. Card body
+   ------------------------------------------------- */
+.idb-wpe-related-posts__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+}
+
+.idb-wpe-related-posts__date {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--idb-wpe-color-muted, #666666);
+  margin-bottom: 6px;
+}
+
+.idb-wpe-related-posts__title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.idb-wpe-related-posts__title a {
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  text-decoration: none;
+}
+
+.idb-wpe-related-posts__title a:hover {
+  color: var(--idb-wpe-color-accent, #0073aa);
+}
+
+.idb-wpe-related-posts__excerpt {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--idb-wpe-color-muted, #666666);
+  flex: 1;
+}
+
+/* -------------------------------------------------
+   6. Empty state
+   ------------------------------------------------- */
+.idb-wpe-related-posts__empty {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--idb-wpe-color-muted, #666666);
+}
+
+/* -------------------------------------------------
+   7. Responsive – มือถือแสดงคอลัมน์เดียว
+   ------------------------------------------------- */
+@media ( max-width: 1024px ) {
+  .idb-wpe-related-posts__grid {
+    --idb-wpe-related-cols: 2 !important;
+  }
+  .idb-wpe-related-posts__body {
+    padding: 14px;
+  }
+}
+
+@media ( max-width: 640px ) {
+  .idb-wpe-related-posts__grid {
+    --idb-wpe-related-cols: 1 !important;
+  }
+  .idb-wpe-related-posts__body {
+    padding: 14px;
+  }
+  .idb-wpe-related-posts__title {
+    font-size: 0.95rem;
+  }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-related-posts__card,
+  .idb-wpe-related-posts__img {
+    transition: none;
+  }
+  .idb-wpe-related-posts__card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

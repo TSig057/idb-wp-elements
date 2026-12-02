@@ -1,0 +1,197 @@
+/*
+ * IDB WP Elements – Shared Base CSS (v1.0.1)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe- | ไม่พึ่ง Tailwind / Page Builder
+ *
+ * NOTE: Element แต่ละตัว render root class ของตัวเอง (ไม่มีการเพิ่ม wrapper div
+ * เพื่อไม่ให้กระทบ markup/theme) จึงกำหนด base ให้ครอบทั้ง .idb-wpe-wrap (ถ้ามี)
+ * และ root class ของทุก Element โดยใช้ :where() เพื่อลด specificity
+ * ไม่ให้ทับ style ของ Element เอง
+ */
+
+/* -------------------------------------------------
+   1. Box sizing + ป้องกันล้นจอแนวนอน
+   ------------------------------------------------- */
+:where(
+  .idb-wpe-wrap,
+  .idb-wpe-icon-box,
+  .idb-wpe-image-box,
+  .idb-wpe-btn,
+  .idb-wpe-logo-grid,
+  .idb-wpe-pricing-table,
+  .idb-wpe-statistics,
+  .idb-wpe-related-posts,
+  .idb-wpe-breadcrumb,
+  .idb-wpe-toc,
+  .idb-wpe-tabs,
+  .idb-wpe-modal-popup,
+  .idb-wpe-copy-to-clipboard,
+  .idb-wpe-image-slider
+),
+:where(
+  .idb-wpe-wrap,
+  .idb-wpe-icon-box,
+  .idb-wpe-image-box,
+  .idb-wpe-logo-grid,
+  .idb-wpe-pricing-table,
+  .idb-wpe-statistics,
+  .idb-wpe-related-posts,
+  .idb-wpe-breadcrumb,
+  .idb-wpe-toc,
+  .idb-wpe-tabs,
+  .idb-wpe-modal-popup,
+  .idb-wpe-copy-to-clipboard,
+  .idb-wpe-image-slider
+) *,
+:where(
+  .idb-wpe-wrap,
+  .idb-wpe-icon-box,
+  .idb-wpe-image-box,
+  .idb-wpe-logo-grid,
+  .idb-wpe-pricing-table,
+  .idb-wpe-statistics,
+  .idb-wpe-related-posts,
+  .idb-wpe-breadcrumb,
+  .idb-wpe-toc,
+  .idb-wpe-tabs,
+  .idb-wpe-modal-popup,
+  .idb-wpe-copy-to-clipboard,
+  .idb-wpe-image-slider
+) *::before,
+:where(
+  .idb-wpe-wrap,
+  .idb-wpe-icon-box,
+  .idb-wpe-image-box,
+  .idb-wpe-logo-grid,
+  .idb-wpe-pricing-table,
+  .idb-wpe-statistics,
+  .idb-wpe-related-posts,
+  .idb-wpe-breadcrumb,
+  .idb-wpe-toc,
+  .idb-wpe-tabs,
+  .idb-wpe-modal-popup,
+  .idb-wpe-copy-to-clipboard,
+  .idb-wpe-image-slider
+) *::after {
+  box-sizing: border-box;
+}
+
+:where( .idb-wpe-wrap ) {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* -------------------------------------------------
+   2. Reset ภายใต้ขอบเขตของ Element เท่านั้น
+      (ใช้ :where() เพื่อให้ style เฉพาะ Element ชนะได้)
+   ------------------------------------------------- */
+:where(
+  .idb-wpe-wrap,
+  .idb-wpe-icon-box,
+  .idb-wpe-image-box,
+  .idb-wpe-logo-grid,
+  .idb-wpe-pricing-table,
+  .idb-wpe-statistics,
+  .idb-wpe-related-posts,
+  .idb-wpe-breadcrumb,
+  .idb-wpe-toc,
+  .idb-wpe-tabs,
+  .idb-wpe-modal-popup,
+  .idb-wpe-copy-to-clipboard,
+  .idb-wpe-image-slider
+) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dd, dt, blockquote, figure, pre) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(
+  .idb-wpe-wrap,
+  .idb-wpe-icon-box,
+  .idb-wpe-image-box,
+  .idb-wpe-logo-grid,
+  .idb-wpe-pricing-table,
+  .idb-wpe-statistics,
+  .idb-wpe-related-posts,
+  .idb-wpe-breadcrumb,
+  .idb-wpe-toc,
+  .idb-wpe-tabs,
+  .idb-wpe-modal-popup,
+  .idb-wpe-copy-to-clipboard,
+  .idb-wpe-image-slider
+) :where(ul, ol) {
+  padding-left: 1.5rem;
+}
+
+/* -------------------------------------------------
+   3. CSS Variables System (สืบทอดจาก WordPress theme palette)
+   ------------------------------------------------- */
+:where(
+  .idb-wpe-wrap,
+  .idb-wpe-icon-box,
+  .idb-wpe-image-box,
+  .idb-wpe-btn,
+  .idb-wpe-logo-grid,
+  .idb-wpe-pricing-table,
+  .idb-wpe-statistics,
+  .idb-wpe-related-posts,
+  .idb-wpe-breadcrumb,
+  .idb-wpe-toc,
+  .idb-wpe-tabs,
+  .idb-wpe-modal-popup,
+  .idb-wpe-copy-to-clipboard,
+  .idb-wpe-image-slider
+) {
+  --idb-wpe-font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif, 'Sarabun', 'Prompt', 'Tahoma', sans-serif;
+  --idb-wpe-color-text: var(--wp--preset--color--contrast, #1a1a1a);
+  --idb-wpe-color-muted: var(--wp--preset--color--contrast-secondary, #666666);
+  --idb-wpe-color-bg: var(--wp--preset--color--base, #ffffff);
+  --idb-wpe-color-border: var(--wp--preset--color--tertiary, #e2e2e2);
+  --idb-wpe-color-accent: var(--wp--preset--color--primary, #0073aa);
+  --idb-wpe-radius: 8px;
+  --idb-wpe-spacing: 1rem;
+}
+
+/* -------------------------------------------------
+   4. Responsive Base
+   ------------------------------------------------- */
+@media ( max-width: 1024px ) {
+  :where(
+    .idb-wpe-wrap,
+    .idb-wpe-icon-box,
+    .idb-wpe-image-box,
+    .idb-wpe-btn,
+    .idb-wpe-logo-grid,
+    .idb-wpe-pricing-table,
+    .idb-wpe-statistics,
+    .idb-wpe-related-posts,
+    .idb-wpe-breadcrumb,
+    .idb-wpe-toc,
+    .idb-wpe-tabs,
+    .idb-wpe-modal-popup,
+    .idb-wpe-copy-to-clipboard,
+    .idb-wpe-image-slider
+  ) {
+    --idb-wpe-spacing: 0.875rem;
+  }
+}
+
+@media ( max-width: 640px ) {
+  :where(
+    .idb-wpe-wrap,
+    .idb-wpe-icon-box,
+    .idb-wpe-image-box,
+    .idb-wpe-btn,
+    .idb-wpe-logo-grid,
+    .idb-wpe-pricing-table,
+    .idb-wpe-statistics,
+    .idb-wpe-related-posts,
+    .idb-wpe-breadcrumb,
+    .idb-wpe-toc,
+    .idb-wpe-tabs,
+    .idb-wpe-modal-popup,
+    .idb-wpe-copy-to-clipboard,
+    .idb-wpe-image-slider
+  ) {
+    --idb-wpe-spacing: 0.75rem;
+  }
+}

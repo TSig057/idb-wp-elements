@@ -1,0 +1,142 @@
+/*
+ * IDB WP Elements – Button (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-btn- | ไม่ใช้ JS
+ */
+
+/* -------------------------------------------------
+   1. Base button (anchor tag wrapper, ไม่สัมผัส tag button/global)
+   ------------------------------------------------- */
+.idb-wpe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--idb-wpe-font-stack, system-ui, sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: var(--idb-wpe-radius, 8px);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.idb-wpe-btn:hover {
+  transform: translateY( -1px );
+}
+
+.idb-wpe-btn:focus-visible {
+  outline: 2px solid var(--idb-wpe-color-accent, #0073aa);
+  outline-offset: 2px;
+}
+
+.idb-wpe-btn:active {
+  transform: translateY( 0 );
+}
+
+/* -------------------------------------------------
+   2. Style variants
+   ------------------------------------------------- */
+.idb-wpe-btn--primary {
+  background: var(--idb-wpe-btn-color, var(--idb-wpe-color-accent, #0073aa));
+  color: #ffffff;
+  border-color: var(--idb-wpe-btn-color, var(--idb-wpe-color-accent, #0073aa));
+}
+.idb-wpe-btn--primary:hover {
+  filter: brightness( 0.92 );
+}
+
+.idb-wpe-btn--secondary {
+  background: var(--idb-wpe-color-muted, #666666);
+  color: #ffffff;
+  border-color: var(--idb-wpe-color-muted, #666666);
+}
+.idb-wpe-btn--secondary:hover {
+  filter: brightness( 0.9 );
+}
+
+.idb-wpe-btn--outline {
+  background: transparent;
+  color: var(--idb-wpe-btn-color, var(--idb-wpe-color-accent, #0073aa));
+  border-color: var(--idb-wpe-btn-color, var(--idb-wpe-color-accent, #0073aa));
+}
+.idb-wpe-btn--outline:hover {
+  background: var(--idb-wpe-btn-color, var(--idb-wpe-color-accent, #0073aa));
+  color: #ffffff;
+}
+
+.idb-wpe-btn--ghost {
+  background: transparent;
+  color: var(--idb-wpe-btn-color, var(--idb-wpe-color-text, #1a1a1a));
+  border-color: transparent;
+}
+.idb-wpe-btn--ghost:hover {
+  background: color-mix( in srgb, var(--idb-wpe-color-text, #1a1a1a) 8%, transparent );
+}
+
+.idb-wpe-btn--link {
+  background: transparent;
+  color: var(--idb-wpe-btn-color, var(--idb-wpe-color-accent, #0073aa));
+  border-color: transparent;
+  padding: 0;
+}
+.idb-wpe-btn--link:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+
+/* -------------------------------------------------
+   3. Size variants
+   ------------------------------------------------- */
+.idb-wpe-btn--xs { padding: 0.375rem 0.75rem; font-size: 0.8125rem; }
+.idb-wpe-btn--sm { padding: 0.5rem 1rem; font-size: 0.875rem; }
+.idb-wpe-btn--md { padding: 0.625rem 1.25rem; font-size: 0.9375rem; }
+.idb-wpe-btn--lg { padding: 0.875rem 1.75rem; font-size: 1.0625rem; }
+.idb-wpe-btn--xl { padding: 1rem 2rem; font-size: 1.25rem; }
+
+/* -------------------------------------------------
+   4. Shape variants
+   ------------------------------------------------- */
+.idb-wpe-btn--pill   { border-radius: 9999px; }
+.idb-wpe-btn--square { border-radius: 0; }
+.idb-wpe-btn--circle {
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+
+/* -------------------------------------------------
+   5. Block variant (เต็มความกว้าง)
+   ------------------------------------------------- */
+.idb-wpe-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* -------------------------------------------------
+   6. Responsive – มือถือ
+   ------------------------------------------------- */
+@media ( max-width: 640px ) {
+  .idb-wpe-btn--block {
+    width: 100%;
+  }
+  .idb-wpe-btn--circle {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-btn {
+    transition: none;
+  }
+  .idb-wpe-btn:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,421 @@
+# IDB WP Elements — คู่มือการใช้งาน (Usage Guide)
+
+เอกสารนี้อธิบายการใช้งาน **WordPress Plugin: IDB WP Elements** อย่างละเอียด  
+สำหรับเว็บไซต์ที่ต้องการ Website Elements ที่ใช้งานบ่อยและจำเป็น โดยไม่ต้องพึ่งพา Elementor หรือ Page Builder ภายนอก
+
+---
+
+## 1. ภาพรวม
+
+IDB WP Elements รวม Website Elements ที่ใช้งานจริงไว้ในปลั๊กอินเดียว (13 Elements)
+ทุก Element สามารถนำกลับมาใช้ซ้ำได้หลายหน้าผ่าน **Shortcode** โหลด Asset (CSS/JS) เฉพาะหน้าที่มีการใช้งานจริงเท่านั้น รองรับ Responsive Design (Desktop, Tablet, Mobile)
+
+| รายการ | รายละเอียด |
+|--------|-------------|
+| **ชื่อปลั๊กอิน** | IDB WP Elements |
+| **ไฟล์หลัก** | `idb-wp-elements.php` |
+| **เวอร์ชัน** | 2.0.1 |
+| **Text Domain** | `idb-wp-elements` |
+| **CSS Prefix** | `idb-wpe-` (ทุก Element ใหม่) |
+| **Post Grid เดิม** | ถูกลบออกตามความประสงค์ของผู้ใช้แล้ว (สำรองข้อมูลไว้ภายนอก) |
+
+---
+
+## 2. การติดตั้ง / เปิดใช้งาน
+
+1. วางโฟลเดอร์ `IDB WP Elements/` ไว้ที่ `wp-content/plugins/`
+2. ไปที่ **Plugins → Activate “IDB WP Elements”**
+3. ใส่ shortcode ตัวอย่างในหน้า/บทความ หรือในไฟล์ theme ผ่าน `do_shortcode()`
+4. (แนะนำ) ไปที่เมนู **IDB WP Elements** ใน WordPress Admin เพื่อเปิด/ปิดการใช้งานแต่ละ Element และดูรายการ Shortcode ตัวอย่าง
+
+> CSS/JS จะโหลด **เฉพาะหน้าที่ใช้ shortcode ของ Element นั้น** เท่านั้น (Conditional Asset Loading) ไม่โหลดทุกหน้า
+
+---
+
+## 3. รายการ Elements ทั้งหมดและ Shortcode
+
+| # | Element | Shortcode | ประเภท | คุณสมบัติหลัก |
+|---|---------|-----------|--------|----------------|
+| 1 | Icon Box | `[idb_wpe_icon_box]` | Pure CSS | ไอคอน + หัวข้อ + คำอธิบาย, ปรับสี/ขนาด/จัดแนว |
+| 3 | Image Box | `[idb_wpe_image_box]` | Pure CSS | รูปภาพ + หัวข้อ + คำอธิบาย + ลิงก์, รองรับ URL / attachment ID |
+| 4 | Button | `[idb_wpe_button]` | Pure CSS | ปุ่มกดหลายรูปแบบ (primary/secondary/outline/ghost/link), ขนาด, รูปทรง |
+| 5 | Logo Grid | `[idb_wpe_logo_grid]` | Pure CSS | โลโก้หลายอันเรียงเป็นกริด, กรองสี, เอฟเฟกต์เมื่อชี้ |
+| 6 | Pricing Table | `[idb_wpe_pricing_table]` | Pure CSS | ตารางราคาหลายแผน, แผนแนะนำ, ปุ่มเลือกแผน |
+| 7 | Statistics | `[idb_wpe_statistics]` | Pure CSS | สถิติแสดงตัวเลขใหญ่ + คำอธิบาย |
+| 8 | Related Posts | `[idb_wpe_related_posts]` | WP_Query | บทความที่เกี่ยวข้องจากหมวดหมู่เดียวกับโพสต์ปัจจุบัน |
+| 9 | Breadcrumb | `[idb_wpe_breadcrumb]` | WordPress Structure | breadcrumb นำทางจากโครงสร้างหน้า/หมวดหมู่ |
+| 10 | Table of Contents | `[idb_wpe_toc]` | Content Parsing | สารบัญจากหัวข้อ H2-H4 ในเนื้อหา, สร้าง anchor link อัตโนมัติ |
+| 11 | Tabs | `[idb_wpe_tabs]` | Vanilla JS | สลับเนื้อหาเป็นแท็บ, รองรับแป้นพิมพ์ + ARIA |
+| 12 | Modal Popup | `[idb_wpe_modal_popup]` | Vanilla JS | หน้าต่างโพลอัปแบบโต้ตอบ, ปิดเมื่อกด Esc / คลิกนอกกรอบ |
+| 13 | Copy to Clipboard | `[idb_wpe_copy_to_clipboard]` | Vanilla JS | ปุ่มคัดลอกข้อความไปคลิปบอร์ดผ่าน Clipboard API |
+| 14 | Image Slider | `[idb_wpe_image_slider]` | Vanilla JS | คารูเซลรูปภาพ, autoplay, จุดนำทาง, ปุ่มก่อน/ถัดไป, สัมผัสบนมือถือ |
+
+---
+
+## 4. คู่มือการใช้งานแต่ละ Element
+
+### 4.1 Icon Box — `[idb_wpe_icon_box]`
+
+กล่องไอคอน + หัวข้อ + คำอธิบาย (Pure CSS)
+
+```
+[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบายสั้น ๆ" color="#0073aa" align="center" size="md"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `icon` | ข้อความ / อักขระพิเศษ | `★` | ไอคอนที่แสดง |
+| `title` | ข้อความ | `''` | หัวข้อ |
+| `text` | ข้อความ | `''` | คำอธิบาย |
+| `color` | hex color | `''` | สีไอคอนและชื่อหัวข้อ |
+| `size` | `sm`, `md`, `lg` | `md` | ขนาดกล่อง |
+| `align` | `left`, `center`, `right` | `left` | การจัดแนว |
+
+---
+
+### 4.3 Image Box — `[idb_wpe_image_box]`
+
+กล่องรูปภาพ + หัวข้อ + คำอธิบาย + ลิงก์
+
+```
+[idb_wpe_image_box image="img.jpg" title="หัวข้อ" link="https://example.com" size="md"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `image` | URL หรือ attachment ID | `''` | รูปภาพ |
+| `title` | ข้อความ | `''` | หัวข้อ |
+| `text` | ข้อความ | `''` | คำอธิบาย (ตัวเลือก) |
+| `link` | URL | `''` | ลิงก์ที่รูปภาพ (แสดงเฉพาะเมื่อมีรูป) |
+| `size` | `sm`, `md`, `lg` | `md` | ขนาดกล่อง |
+
+---
+
+### 4.4 Button — `[idb_wpe_button]`
+
+ปุ่มกดหลายรูปแบบ (Pure CSS)
+
+```
+[idb_wpe_button text="อ่านต่อ" link="https://example.com" style="primary" size="lg" shape="pill"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `text` | ข้อความ | `อ่านต่อ →` | ข้อความบนปุ่ม |
+| `link` | URL | `#` | ลิงก์ปลายทาง |
+| `style` | `primary`, `secondary`, `outline`, `ghost`, `link` | `primary` | รูปแบบปุ่ม |
+| `size` | `xs`, `sm`, `md`, `lg`, `xl` | `md` | ขนาดปุ่ม |
+| `shape` | `rect`, `pill`, `square`, `circle` | `rect` | รูปทรงปุ่ม |
+| `block` | `yes`, `no` | `no` | ขยายเต็มความกว้าง |
+
+---
+
+### 4.5 Logo Grid — `[idb_wpe_logo_grid]`
+
+โลโก้หลายอันเรียงเป็นกริด (Pure CSS)
+
+```
+[idb_wpe_logo_grid logos="a.png|แบรนด์A|https://a.com;b.png|แบรนด์B|https://b.com" cols="4" filter="grayscale" hover="color"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `logos` | `ไฟล์|ชื่อ|ลิงก์;ไฟล์|ชื่อ|ลิงก์` | `''` | รายการโลโก้ คั่นด้วย `;` และ `|` |
+| `cols` | 2–6 | `4` | จำนวนคอลัมน์ |
+| `filter` | `none`, `grayscale`, `invert`, `sepia` | `grayscale` | ตัวกรองสีโลโก้ |
+| `hover` | `none`, `color`, `scale`, `opacity` | `color` | เอฟเฟกต์เมื่อชี้เมาส์ |
+
+---
+
+### 4.6 Pricing Table — `[idb_wpe_pricing_table]`
+
+ตารางราคาหลายแผน (Pure CSS)
+
+```
+[idb_wpe_pricing_table plans="เบสิก|99|คำอธิบาย|เลือก|https://a.com;โปร|199|คำอธิบาย|เลือก|https://b.com" highlight="โปร" cols="3"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `plans` | `ชื่อ|ราคา|คำอธิบาย|ข้อความปุ่ม|ลิงก์;...` | `''` | รายการแผนราคา คั่นด้วย `;` และ `|` |
+| `highlight` | ชื่อแผน | `''` | แผนที่แนะนำ (เน้นพิเศษ) |
+| `cols` | 2–4 | `3` | จำนวนคอลัมน์ |
+
+---
+
+### 4.7 Statistics — `[idb_wpe_statistics]`
+
+สถิติแสดงตัวเลขใหญ่ + คำอธิบาย (Pure CSS)
+
+```
+[idb_wpe_statistics stats="10|ปีประสบการณ์|500|โครงการ|99|ลูกค้าพึงพอใจ" cols="4"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `stats` | `ตัวเลข|คำอธิบาย;ตัวเลข|คำอธิบาย;...` | `''` | รายการสถิติ คั่นด้วย `;` และ `|` |
+| `cols` | 2–6 | `4` | จำนวนคอลัมน์ |
+
+> รองรับทั้งรูปแบบคั่นด้วย `;` และรูปแบบเขียนต่อกันด้วย `|` อย่างเดียว เช่น `10|ปีประสบการณ์|500|โครงการ|99|ลูกค้าพึงพอใจ`
+
+---
+
+### 4.8 Related Posts — `[idb_wpe_related_posts]`
+
+บทความที่เกี่ยวข้องจากหมวดหมู่เดียวกับโพสต์ปัจจุบัน (WP_Query)
+
+```
+[idb_wpe_related_posts count="4" cols="4" excerpt_length="20"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `count` | 1–12 | `3` | จำนวนรายการ |
+| `cols` | 2–4 | `3` | จำนวนคอลัมน์ |
+| `excerpt_length` | 1–100 | `18` | จำนวนคำของคำโปรย (รองรับภาษาไทย) |
+
+---
+
+### 4.9 Breadcrumb — `[idb_wpe_breadcrumb]`
+
+breadcrumb นำทางจากโครงสร้างหน้า/หมวดหมู่
+
+```
+[idb_wpe_breadcrumb separator="›" show_home="yes" max_depth="5"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `separator` | ตัวคั่น | `›` | สัญลักษณ์คั่นระดับ |
+| `show_home` | `yes`, `no` | `yes` | แสดงหน้าแรกหรือไม่ |
+| `max_depth` | 1–10 | `5` | ความลึกสูงสุดของลำดับหน้า |
+
+---
+
+### 4.10 Table of Contents — `[idb_wpe_toc]`
+
+สารบัญจากหัวข้อ H2-H4 ในเนื้อหา สร้าง anchor link อัตโนมัติ
+
+```
+[idb_wpe_toc levels="2,3" min_headings="2" title="สารบัญ" collapsible="yes"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `levels` | `2`, `3`, `4` หรือรวมเช่น `2,3` | `2,3,4` | ระดับหัวข้อที่ดึง |
+| `min_headings` | 1–20 | `2` | จำนวนหัวข้อขั้นต่ำถึงจะแสดง |
+| `title` | ข้อความ | `สารบัญ` | หัวข้อสารบัญ |
+| `collapsible` | `yes`, `no` | `yes` | ซ่อน/แสดงได้ |
+
+> ปลั๊กอินจะเติม `id` ให้หัวข้อ H2–H4 ในเนื้อหาอัตโนมัติ เพื่อให้ลิงก์ในสารบัญใช้งานได้จริง (หากหัวข้อมี `id` อยู่แล้วจะใช้ค่าเดิม)
+
+---
+
+### 4.11 Tabs — `[idb_wpe_tabs]`
+
+สลับเนื้อหาเป็นแท็บ (Vanilla JS + ARIA)
+
+```
+[idb_wpe_tabs tabs="แท็บที่ 1|เนื้อหา 1;แท็บที่ 2|เนื้อหา 2" active="1" type="default"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `tabs` | `หัวข้อ|เนื้อหา;หัวข้อ|เนื้อหา` | `แท็บที่ 1|เนื้อหาแท็บที่ 1;...` | รายการแท็บ คั่นด้วย `;` และ `|` |
+| `active` | 1-based index | `1` | แท็บเริ่มต้นที่เปิด |
+| `type` | `default`, `minimal`, `filled` | `default` | รูปแบบแท็บ |
+
+---
+
+### 4.12 Modal Popup — `[idb_wpe_modal_popup]`
+
+หน้าต่างโพลอัปแบบโต้ตอบ (Vanilla JS)
+
+```
+[idb_wpe_modal_popup trigger="เปิดโพลอัป" title="หัวข้อ" content="เนื้อหา" size="md"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `trigger` | ข้อความปุ่ม | `เปิดโพลอัป` | ข้อความบนปุ่มเปิด |
+| `title` | ข้อความ | `''` | หัวข้อโพลอัป |
+| `content` | HTML / ข้อความ | `''` | เนื้อหาในโพลอัป |
+| `size` | `sm`, `md`, `lg` | `md` | ขนาดโพลอัป |
+| `overlay` | `yes`, `no` | `yes` | แสดงพื้นหลังทึบหรือไม่ |
+| `close_esc` | `yes`, `no` | `yes` | ปิดเมื่อกด Esc |
+| `close_backdrop` | `yes`, `no` | `yes` | ปิดเมื่อคลิกนอกกรอบ |
+| `button_style` | `primary`, `secondary`, `outline`, `ghost`, `link` | `primary` | รูปแบบปุ่มเปิด |
+| `button_size` | `xs`, `sm`, `md`, `lg`, `xl` | `md` | ขนาดปุ่มเปิด |
+| `button_shape` | `rect`, `pill`, `square`, `circle` | `rect` | รูปทรงปุ่มเปิด |
+
+---
+
+### 4.13 Copy to Clipboard — `[idb_wpe_copy_to_clipboard]`
+
+ปุ่มคัดลอกข้อความไปคลิปบอร์ด (Vanilla JS + Clipboard API)
+
+```
+[idb_wpe_copy_to_clipboard text="ข้อความที่ต้องการคัดลอก" button_text="คัดลอก"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `text` | ข้อความ | `''` | ข้อความที่ต้องการคัดลอก (ถ้าเว้นว่างสามารถใส่เป็นเนื้อหาคั่นกลาง shortcode ได้) |
+| `button_text` | ข้อความ | `คัดลอก` | ข้อความบนปุ่ม |
+| `copied_text` | ข้อความ | `คัดลอกแล้ว` | ข้อความเมื่อคัดลอกสำเร็จ |
+| `size` | `xs`, `sm`, `md`, `lg`, `xl` | `md` | ขนาดปุ่ม |
+| `shape` | `rect`, `pill`, `square`, `circle` | `rect` | รูปทรงปุ่ม |
+| `style` | `primary`, `secondary`, `outline`, `ghost`, `link` | `outline` | รูปแบบปุ่ม |
+
+ตัวอย่างการใช้เนื้อหาคั่นกลาง:
+
+```
+[idb_wpe_copy_to_clipboard button_text="คัดลอก"]ข้อความที่ต้องการคัดลอก[/idb_wpe_copy_to_clipboard]
+```
+
+---
+
+### 4.14 Image Slider — `[idb_wpe_image_slider]`
+
+คารูเซลรูปภาพ (Vanilla JS)
+
+```
+[idb_wpe_image_slider images="img1.jpg|คำอธิบาย1;img2.jpg|คำอธิบาย2" autoplay="yes" interval="5000"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `images` | `ไฟล์|คำอธิบาย;ไฟล์|คำอธิบาย` | `''` | รายการรูปภาพ คั่นด้วย `;` และ `|` |
+| `autoplay` | `yes`, `no` | `no` | เล่นอัตโนมัติหรือไม่ |
+| `interval` | ตัวเลข (มิลลิวินาที) | `5000` | ระยะเวลาเปลี่ยนรูปอัตโนมัติ |
+| `show_dots` | `yes`, `no` | `yes` | แสดงจุดนำทาง |
+| `show_arrows` | `yes`, `no` | `yes` | แสดงปุ่มก่อน/ถัดไป |
+| `loop` | `yes`, `no` | `yes` | วนกลับเมื่อถึงรูปสุดท้าย |
+
+---
+
+## 5. การใช้ในไฟล์ Theme (do_shortcode)
+
+```php
+<?php echo do_shortcode( '[idb_wpe_icon_box icon="★" title="บริการ" text="คำอธิบาย" align="center"]' ); ?>
+```
+
+- กรณีเรียกผ่าน `do_shortcode()` ในไฟล์ theme / widget ที่ไม่มี shortcode ใน `post_content`  
+  ให้แน่ใจว่าได้เรียกฟังก์ชัน `*_ensure_assets()` ของ Element นั้นก่อน หรือวาง shortcode ก่อน `wp_head()`
+- ตัวอย่าง (สำหรับ Tabs):
+```php
+<?php
+if ( function_exists( 'idb_wpe_tabs_ensure_assets' ) ) {
+    idb_wpe_tabs_ensure_assets();
+}
+echo do_shortcode( '[idb_wpe_tabs tabs="แท็บที่ 1|เนื้อหา 1;แท็บที่ 2|เนื้อหา 2"]' );
+?>
+```
+
+---
+
+## 6. การตั้งค่าใน WordPress Admin
+
+เมนู **IDB WP Elements** (ระดับบนในแถบเมนูด้านซ้าย) ประกอบด้วย:
+
+### 6.1 เปิด/ปิดการใช้งาน Elements
+- ตารางแสดง Element ทั้ง 13 ตัว พร้อม checkbox เปิด/ปิด
+- ถ้าปิด Element ใด จะไม่โหลด CSS/JS ของ Element นั้น และ shortcode จะไม่แสดงผลบนหน้าเว็บ
+- ค่าเริ่มต้น: เปิดใช้งานทุก Element
+
+### 6.2 การตั้งค่าอัปเดตผ่าน Git Repository (Phase 5)
+ระบุข้อมูล Git Repository ของปลั๊กอินเพื่อรับการแจ้งเตือนเวอร์ชันใหม่และอัปเดตผ่านหน้า Plugins ของ WordPress ได้โดยตรง
+
+| ฟิลด์ | หมายเหตุ |
+|-------|----------|
+| เจ้าของ repository (GitHub Owner) | ชื่อผู้ใช้หรือองค์กรบน GitHub |
+| ชื่อ repository | ชื่อ repository ที่โฮสต์ปลั๊กอิน (เช่น `idb-wp-elements`) |
+| Access Token | สำหรับ Private Repo ให้สร้าง Personal Access Token และวางไว้ที่นี่ (Public Repo เว้นว่างได้) |
+
+หลังบันทึก ปลั๊กอินจะเช็กเวอร์ชันจาก GitHub Releases API และแจ้งอัปเดตในหน้า Plugins อัตโนมัติ
+
+### 6.3 รายการ Shortcode ตัวอย่าง
+แสดงรายการ shortcode ทั้งหมดพร้อมปุ่มคัดลอก สามารถคัดลอกไปวางในเนื้อหาหน้าหรือบทความได้ทันที
+
+---
+
+## 7. ข้อควรระวังและกฎการพัฒนา
+
+- **โฟลเดอร์เก่า (`legacy-post-grid/`)** ถูกลบออกตามความประสงค์ของผู้ใช้แล้ว (สำรองข้อมูลไว้ภายนอก)
+- **CSS Prefix** Elements ใหม่ทั้งหมดต้องใช้ Prefix `idb-wpe-` เท่านั้น (เช่น `.idb-wpe-tabs`, `.idb-wpe-btn`)
+- **ห้ามทับ HTML Tag โดยตรง** ห้ามเขียน style ทับ `body`, `h1`, `button`, `img`, `a` และห้ามใช้ Global CSS Reset
+- **จำกัดขอบเขต CSS** ให้อยู่ภายใต้ root class ของแต่ละ Element (เช่น `.idb-wpe-tabs`) หรือ `.idb-wpe-wrap` ถ้ามี wrapper
+- **Conditional Asset Loading** ใช้ `wp_register_style()` ลงทะเบียนล่วงหน้า แล้ว `wp_enqueue_*` เฉพาะตอนที่ shortcode ถูก Render
+- **สั่งทีละ Element** ตาม spec: สั่งงานทีละ 1 Phase หรือ 1 Element เท่านั้น
+- **Git Commit ทีละชิ้น** เมื่อทำเสร็จ 1 Element และทดสอบผ่าน ให้ Commit ทันทีก่อนเริ่ม Element ถัดไป
+
+---
+
+## 8. ตัวอย่างรวม (Recipes)
+
+### 8.1 หน้าบริการ แบบ Icon Box เรียงกลาง
+
+```
+[idb_wpe_icon_box icon="★" title="ออกแบบเว็บไซต์" text="เว็บไซต์สวย ทันสมัย รองรับมือถือ" color="#1a73e8" align="center" size="lg"]
+[idb_wpe_icon_box icon="⚡" title="ความเร็วสูง" text="โหลดหน้าเว็บเร็ว ติดอันดับ SEO" color="#ff9800" align="center" size="lg"]
+[idb_wpe_icon_box icon="🛡️" title="ปลอดภัย" text="ระบบรักษาความปลอดภัยมาตรฐานสากล" color="#4caf50" align="center" size="lg"]
+```
+
+### 8.2 ปุ่มเรียกร้องการกระทำ (CTA)
+
+```
+[idb_wpe_button text="สมัครใช้งานฟรี" link="https://example.com/signup" style="primary" size="lg" shape="pill"]
+[idb_wpe_button text="ดูรายละเอียด" link="https://example.com/about" style="outline" size="md"]
+```
+
+### 8.3 สถิติน่าสนใจบนหน้าเกี่ยวกับเรา
+
+```
+[idb_wpe_statistics stats="10|ปีประสบการณ์|500|โครงการ|99|ลูกค้าพึงพอใจ|50|ทีมงาน" cols="4"]
+```
+
+### 8.4 สารบัญในบทความยาว
+
+```
+[idb_wpe_toc levels="2,3" min_headings="3" title="สารบัญเนื้อหา" collapsible="yes"]
+```
+
+---
+
+## 9. โครงสร้างไฟล์ปลั๊กอิน (ย่อ)
+
+```
+IDB WP Elements/
+├── idb-wp-elements.php              ← ไฟล์หลัก (Plugin Name: IDB WP Elements)
+├── IDB WP Elements.md               ← Spec Document (ต้นฉบับ)
+├── IDB-WP-Elements-USAGE.md         ← คู่มือการใช้งาน (เอกสารนี้)
+├── IDB-WP-Elements-handoff.md       ← เอกสารส่งต่อสถาปัตยกรรมสำหรับนักพัฒนา
+├── PROJECT-UPDATE.md                ← สรุปความคืบหน้าของโครงการ
+├── core/
+│   ├── core-loader.php              ← Core Loader (จัดการ Shortcode + Conditional Asset Loading)
+│   ├── admin.php                    ← หน้าเมนู IDB WP Elements (Phase 4 + Phase 5 Git settings)
+│   ├── updater.php                  ← Git Updater (เช็กเวอร์ชันจาก GitHub Releases API)
+│   └── index.php                    ← Security
+├── elements/
+│   ├── index.php                    ← Security
+│   ├── assets/
+│   │   ├── idb-wpe-base.css         ← Shared Base CSS (ตัวแปร CSS, box-sizing, responsive base)
+│   │   └── index.php                ← Security
+│   ├── icon-box/                    ← Phase 1
+│   ├── image-box/                   ← Phase 1
+│   ├── button/                      ← Phase 1
+│   ├── logo-grid/                   ← Phase 1
+│   ├── pricing-table/               ← Phase 1
+│   ├── statistics/                  ← Phase 1
+│   ├── related-posts/               ← Phase 2
+│   ├── breadcrumb/                  ← Phase 2
+│   ├── table-of-contents/           ← Phase 2
+│   ├── tabs/                        ← Phase 3
+│   ├── modal-popup/                 ← Phase 3
+│   ├── copy-to-clipboard/           ← Phase 3
+│   └── image-slider/                ← Phase 3
+```
+
+---
+
+**Author:** TSignature | t.signature89@gmail.com

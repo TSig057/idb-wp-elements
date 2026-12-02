@@ -1,0 +1,76 @@
+/*
+ * IDB WP Elements – Statistics (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-statistics- | ไม่ใช้ JS
+ */
+
+/* -------------------------------------------------
+   1. Base grid container
+   ------------------------------------------------- */
+.idb-wpe-statistics {
+  display: grid;
+  grid-template-columns: repeat( var(--idb-wpe-stats-cols, 4), 1fr );
+  gap: var(--idb-wpe-spacing, 1rem);
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+}
+
+/* -------------------------------------------------
+   2. Statistic item
+   ------------------------------------------------- */
+.idb-wpe-statistics__item {
+  padding: var(--idb-wpe-spacing, 1rem);
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  border-radius: var(--idb-wpe-radius, 8px);
+}
+
+/* -------------------------------------------------
+   3. Number
+   ------------------------------------------------- */
+.idb-wpe-statistics__number {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--idb-wpe-stats-color, var(--idb-wpe-color-accent, #0073aa));
+  margin: 0 0 0.5rem;
+}
+
+/* -------------------------------------------------
+   4. Label
+   ------------------------------------------------- */
+.idb-wpe-statistics__label {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  font-weight: 500;
+}
+
+/* -------------------------------------------------
+   5. Responsive
+   ------------------------------------------------- */
+@media ( max-width: 1024px ) {
+  .idb-wpe-statistics {
+    --idb-wpe-stats-cols: 3 !important;
+  }
+}
+
+@media ( max-width: 640px ) {
+  .idb-wpe-statistics {
+    --idb-wpe-stats-cols: 2 !important;
+  }
+  .idb-wpe-statistics__number {
+    font-size: 1.875rem;
+  }
+}
+
+@media ( max-width: 380px ) {
+  .idb-wpe-statistics {
+    --idb-wpe-stats-cols: 2 !important;
+    --idb-wpe-spacing: 0.75rem;
+  }
+  .idb-wpe-statistics__number {
+    font-size: 1.5rem;
+  }
+}

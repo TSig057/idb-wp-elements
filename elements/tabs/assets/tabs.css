@@ -1,0 +1,156 @@
+/*
+ * IDB WP Elements – Tabs (v1.0.0)
+ * Vanilla JS | คลาสขึ้นต้นด้วย idb-wpe-tabs- | ไม่ใช้ jQuery / Library ภายนอก
+ */
+
+/* -------------------------------------------------
+   1. Base wrapper (จำกัดอยู่ภายใต้ .idb-wpe-wrap ผ่าน base.css)
+   ------------------------------------------------- */
+.idb-wpe-tabs {
+  position: relative;
+  margin-bottom: var(--idb-wpe-spacing, 1rem);
+}
+
+/* -------------------------------------------------
+   2. Tab navigation
+   ------------------------------------------------- */
+.idb-wpe-tabs__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.idb-wpe-tabs__nav-item {
+  position: relative;
+  padding: 0.625rem 1rem;
+  font-family: var(--idb-wpe-font-stack, system-ui, sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--idb-wpe-color-muted, #666666);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.idb-wpe-tabs__nav-item:hover {
+  color: var(--idb-wpe-color-text, #1a1a1a);
+}
+
+.idb-wpe-tabs__nav-item:focus-visible {
+  outline: 2px solid var(--idb-wpe-color-accent, #0073aa);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.idb-wpe-tabs__nav-item--active {
+  color: var(--idb-wpe-color-accent, #0073aa);
+  border-bottom-color: var(--idb-wpe-color-accent, #0073aa);
+}
+
+/* -------------------------------------------------
+   3. Tab panels
+   ------------------------------------------------- */
+.idb-wpe-tabs__panel {
+  display: none;
+  padding: 1.25rem 0;
+  font-family: var(--idb-wpe-font-stack, system-ui, sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  animation: idb-wpe-tabs-fade 0.2s ease;
+}
+
+.idb-wpe-tabs__panel--active {
+  display: block;
+}
+
+.idb-wpe-tabs__panel p {
+  margin: 0 0 1rem;
+}
+
+.idb-wpe-tabs__panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------
+   4. Type variants
+   ------------------------------------------------- */
+.idb-wpe-tabs--minimal .idb-wpe-tabs__nav {
+  border-bottom: none;
+  gap: 0.5rem;
+}
+
+.idb-wpe-tabs--minimal .idb-wpe-tabs__nav-item {
+  border-bottom: none;
+  padding: 0.5rem 0.75rem;
+}
+
+.idb-wpe-tabs--minimal .idb-wpe-tabs__nav-item--active {
+  border-bottom: none;
+  background: color-mix( in srgb, var(--idb-wpe-color-accent, #0073aa) 12%, transparent );
+  border-radius: var(--idb-wpe-radius, 8px);
+}
+
+.idb-wpe-tabs--filled .idb-wpe-tabs__nav {
+  border-bottom: none;
+}
+
+.idb-wpe-tabs--filled .idb-wpe-tabs__nav-item {
+  flex: 1 1 auto;
+  text-align: center;
+  border-bottom: none;
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  border-right: none;
+}
+
+.idb-wpe-tabs--filled .idb-wpe-tabs__nav-item:last-child {
+  border-right: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+}
+
+.idb-wpe-tabs--filled .idb-wpe-tabs__nav-item--active {
+  background: var(--idb-wpe-color-accent, #0073aa);
+  color: #ffffff;
+  border-color: var(--idb-wpe-color-accent, #0073aa);
+}
+
+/* -------------------------------------------------
+   5. Responsive – มือถือ
+   ------------------------------------------------- */
+@media ( max-width: 640px ) {
+  .idb-wpe-tabs__nav-item {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .idb-wpe-tabs__panel {
+    padding: 1rem 0;
+  }
+}
+
+/* -------------------------------------------------
+   6. prefers-reduced-motion
+   ------------------------------------------------- */
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-tabs__panel {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------
+   7. Keyframes
+   ------------------------------------------------- */
+@keyframes idb-wpe-tabs-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

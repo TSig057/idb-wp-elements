@@ -1,0 +1,187 @@
+/*
+ * IDB WP Elements – Modal Popup (v1.0.0)
+ * Vanilla JS | คลาสขึ้นต้นด้วย idb-wpe-modal-popup- | ไม่ใช้ jQuery / Library ภายนอก
+ */
+
+/* -------------------------------------------------
+   1. Base trigger button (สืบทอดจาก .idb-wpe-btn ของ button.css)
+   ------------------------------------------------- */
+.idb-wpe-modal-popup__trigger {
+  margin-bottom: var(--idb-wpe-spacing, 1rem);
+}
+
+/* -------------------------------------------------
+   2. Modal overlay (พื้นหลังทึบ)
+   ------------------------------------------------- */
+.idb-wpe-modal-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--idb-wpe-spacing, 1rem);
+  box-sizing: border-box;
+}
+
+/* ต้องมี display:flex เมื่อเปิด ไม่งั้น modal จะไม่มีวันแสดง */
+.idb-wpe-modal-popup.is-open {
+  display: flex;
+}
+
+.idb-wpe-modal-popup__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba( 0, 0, 0, 0.5 );
+  backdrop-filter: blur( 2px );
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* overlay="no" — ยังบล็อกคลิกพื้นหลังแต่ไม่มีสีทึบ */
+.idb-wpe-modal-popup--no-overlay .idb-wpe-modal-popup__overlay {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.idb-wpe-modal-popup.is-open .idb-wpe-modal-popup__overlay {
+  opacity: 1;
+}
+
+/* -------------------------------------------------
+   3. Modal panel
+   ------------------------------------------------- */
+.idb-wpe-modal-popup__panel {
+  position: relative;
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border-radius: var(--idb-wpe-radius, 8px);
+  box-shadow: 0 10px 30px rgba( 0, 0, 0, 0.15 );
+  margin: auto;
+  max-height: 90vh;
+  overflow: auto;
+  outline: none;
+  transform: scale( 0.95 );
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  width: 100%;
+}
+
+.idb-wpe-modal-popup.is-open .idb-wpe-modal-popup__panel {
+  transform: scale( 1 );
+  opacity: 1;
+}
+
+/* ขนาดแยก */
+.idb-wpe-modal-popup--size-sm .idb-wpe-modal-popup__panel {
+  max-width: 480px;
+}
+.idb-wpe-modal-popup--size-md .idb-wpe-modal-popup__panel {
+  max-width: 700px;
+}
+.idb-wpe-modal-popup--size-lg .idb-wpe-modal-popup__panel {
+  max-width: 960px;
+}
+
+/* -------------------------------------------------
+   4. Close button
+   ------------------------------------------------- */
+.idb-wpe-modal-popup__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--idb-wpe-color-muted, #666666);
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.idb-wpe-modal-popup__close:hover,
+.idb-wpe-modal-popup__close:focus-visible {
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  background: color-mix( in srgb, var(--idb-wpe-color-text, #1a1a1a) 10%, transparent );
+  outline: 2px solid var(--idb-wpe-color-accent, #0073aa);
+  outline-offset: 2px;
+}
+
+.idb-wpe-modal-popup__close-icon {
+  display: inline-block;
+}
+
+.idb-wpe-modal-popup .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* -------------------------------------------------
+   5. Title + Content
+   ------------------------------------------------- */
+.idb-wpe-modal-popup__title {
+  margin: 0 0 1rem;
+  padding: 1.25rem 1.25rem 0;
+  font-family: var(--idb-wpe-font-stack, system-ui, sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--idb-wpe-color-text, #1a1a1a);
+}
+
+.idb-wpe-modal-popup__content {
+  padding: 0 1.25rem 1.25rem;
+  font-family: var(--idb-wpe-font-stack, system-ui, sans-serif);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--idb-wpe-color-text, #1a1a1a);
+}
+
+.idb-wpe-modal-popup__content p {
+  margin: 0 0 1rem;
+}
+.idb-wpe-modal-popup__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* -------------------------------------------------
+   6. Responsive – มือถือ
+   ------------------------------------------------- */
+@media ( max-width: 640px ) {
+  .idb-wpe-modal-popup {
+    padding: 0.75rem;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .idb-wpe-modal-popup__panel {
+    max-height: 95vh;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .idb-wpe-modal-popup--size-sm .idb-wpe-modal-popup__panel,
+  .idb-wpe-modal-popup--size-md .idb-wpe-modal-popup__panel,
+  .idb-wpe-modal-popup--size-lg .idb-wpe-modal-popup__panel {
+    max-width: 100%;
+  }
+}
+
+/* -------------------------------------------------
+   7. prefers-reduced-motion
+   ------------------------------------------------- */
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-modal-popup__overlay,
+  .idb-wpe-modal-popup__panel {
+    transition: none;
+    animation: none;
+  }
+}

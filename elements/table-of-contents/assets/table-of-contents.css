@@ -1,0 +1,74 @@
+/*
+ * IDB WP Elements – Table of Contents (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-toc- | ไม่ใช้ JS
+ */
+
+.idb-wpe-toc {
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  border-radius: var(--idb-wpe-radius, 8px);
+  padding: var(--idb-wpe-spacing, 1rem);
+}
+
+.idb-wpe-toc__title,
+.idb-wpe-toc__summary {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  list-style: none;
+}
+
+.idb-wpe-toc__summary {
+  cursor: pointer;
+  padding: 0.5rem 0;
+}
+
+.idb-wpe-toc__list {
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+}
+
+.idb-wpe-toc__item {
+  margin: 0.25rem 0;
+}
+
+.idb-wpe-toc__link {
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  text-decoration: none;
+  display: block;
+  padding: 0.25rem 0;
+  border-radius: 4px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.idb-wpe-toc__link:hover {
+  background: color-mix( in srgb, var(--idb-wpe-color-accent, #0073aa) 10%, transparent );
+  color: var(--idb-wpe-color-accent, #0073aa);
+}
+
+.idb-wpe-toc__item.level-3 {
+  padding-left: 1rem;
+}
+
+.idb-wpe-toc__item.level-4 {
+  padding-left: 2rem;
+}
+
+@media ( max-width: 640px ) {
+  .idb-wpe-toc {
+    padding: 0.75rem;
+  }
+
+  .idb-wpe-toc__title,
+  .idb-wpe-toc__summary {
+    font-size: 1rem;
+  }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-toc__link {
+    transition: none;
+  }
+}

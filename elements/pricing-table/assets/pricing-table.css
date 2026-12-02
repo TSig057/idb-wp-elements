@@ -1,0 +1,147 @@
+/*
+ * IDB WP Elements – Pricing Table (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-pricing- | ไม่ใช้ JS
+ */
+
+/* -------------------------------------------------
+   1. Base grid container
+   ------------------------------------------------- */
+.idb-wpe-pricing-table {
+  display: grid;
+  grid-template-columns: repeat( var(--idb-wpe-pricing-cols, 3), 1fr );
+  gap: var(--idb-wpe-spacing, 1rem);
+  width: 100%;
+  max-width: 100%;
+}
+
+/* -------------------------------------------------
+   2. Pricing card
+   ------------------------------------------------- */
+.idb-wpe-pricing__card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--idb-wpe-spacing, 1rem);
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  border-radius: var(--idb-wpe-radius, 8px);
+  text-align: center;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.idb-wpe-pricing__card:hover {
+  border-color: var(--idb-wpe-color-accent, #0073aa);
+  box-shadow: 0 4px 12px color-mix( in srgb, #000000 8%, transparent );
+}
+
+/* -------------------------------------------------
+   3. Highlight card (แผนที่แนะนำ)
+   ------------------------------------------------- */
+.idb-wpe-pricing--highlight {
+  border-color: var(--idb-wpe-pricing-color, var(--idb-wpe-color-accent, #0073aa));
+  box-shadow: 0 4px 12px color-mix( in srgb, var(--idb-wpe-pricing-color, var(--idb-wpe-color-accent, #0073aa)) 15%, transparent );
+  z-index: 2;
+  transform: scale( 1.03 );
+}
+
+.idb-wpe-pricing--highlight::before {
+  content: 'แนะนำ';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX( -50% );
+  padding: 2px 8px;
+  background: var(--idb-wpe-pricing-color, var(--idb-wpe-color-accent, #0073aa));
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 4px;
+}
+
+/* -------------------------------------------------
+   4. Name / Price / Desc
+   ------------------------------------------------- */
+.idb-wpe-pricing__name {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--idb-wpe-color-text, #1a1a1a);
+}
+
+.idb-wpe-pricing__price {
+  margin: 0 0 0.75rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--idb-wpe-color-text, #1a1a1a);
+}
+
+.idb-wpe-pricing__currency {
+  font-size: 1rem;
+  position: relative;
+  top: -0.5em;
+  margin-right: 2px;
+}
+
+.idb-wpe-pricing__period {
+  font-size: 0.875rem;
+  color: var(--idb-wpe-color-muted, #666666);
+}
+
+.idb-wpe-pricing__desc {
+  margin: 0 0 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--idb-wpe-color-muted, #666666);
+  flex: 1;
+}
+
+/* -------------------------------------------------
+   5. Button
+   ------------------------------------------------- */
+.idb-wpe-pricing__btn {
+  display: inline-block;
+  margin-top: auto;
+  padding: 0.625rem 1.25rem;
+  background: var(--idb-wpe-pricing-color, var(--idb-wpe-color-accent, #0073aa));
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: var(--idb-wpe-radius, 8px);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.idb-wpe-pricing__btn:hover {
+  filter: brightness( 0.92 );
+  transform: translateY( -1px );
+}
+
+/* -------------------------------------------------
+   6. Responsive
+   ------------------------------------------------- */
+@media ( max-width: 1024px ) {
+  .idb-wpe-pricing-table {
+    --idb-wpe-pricing-cols: 2 !important;
+  }
+}
+
+@media ( max-width: 640px ) {
+  .idb-wpe-pricing-table {
+    --idb-wpe-pricing-cols: 1 !important;
+  }
+  .idb-wpe-pricing--highlight {
+    transform: scale( 1 );
+  }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-pricing__card,
+  .idb-wpe-pricing__btn {
+    transition: none;
+  }
+  .idb-wpe-pricing__card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

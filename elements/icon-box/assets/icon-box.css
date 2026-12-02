@@ -1,0 +1,97 @@
+/*
+ * IDB WP Elements – Icon Box (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-icon-box- | ไม่ใช้ JS
+ */
+
+/* -------------------------------------------------
+   1. Base container
+   ------------------------------------------------- */
+.idb-wpe-icon-box {
+  display: flex;
+  gap: var(--idb-wpe-spacing, 1rem);
+  align-items: flex-start;
+  padding: var(--idb-wpe-spacing, 1rem);
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  border-radius: var(--idb-wpe-radius, 8px);
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  font-family: var(--idb-wpe-font-stack, system-ui, sans-serif);
+}
+
+/* -------------------------------------------------
+   2. Alignment variants
+   ------------------------------------------------- */
+.idb-wpe-icon-box--align-center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.idb-wpe-icon-box--align-right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+/* -------------------------------------------------
+   3. Size variants
+   ------------------------------------------------- */
+.idb-wpe-icon-box__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  color: var(--idb-wpe-icon-box-color, var(--idb-wpe-color-accent, #0073aa));
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.idb-wpe-icon-box--size-sm .idb-wpe-icon-box__icon {
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+}
+
+.idb-wpe-icon-box--size-lg .idb-wpe-icon-box__icon {
+  width: 64px;
+  height: 64px;
+  font-size: 2rem;
+}
+
+/* -------------------------------------------------
+   4. Content
+   ------------------------------------------------- */
+.idb-wpe-icon-box__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.idb-wpe-icon-box__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--idb-wpe-icon-box-color, inherit);
+}
+
+.idb-wpe-icon-box__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--idb-wpe-color-muted, #666666);
+}
+
+/* -------------------------------------------------
+   5. Responsive – มือถือ (ซ้อนแนวตั้งทั้งหมด)
+   ------------------------------------------------- */
+@media ( max-width: 640px ) {
+  .idb-wpe-icon-box,
+  .idb-wpe-icon-box--align-right {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+}

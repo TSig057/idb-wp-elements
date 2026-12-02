@@ -1,0 +1,125 @@
+/*
+ * IDB WP Elements – Image Box (v1.0.0)
+ * Pure CSS | คลาสขึ้นต้นด้วย idb-wpe-image-box- | ไม่ใช้ JS
+ */
+
+/* -------------------------------------------------
+   1. Base container
+   ------------------------------------------------- */
+.idb-wpe-image-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: var(--idb-wpe-spacing, 1rem);
+  background: var(--idb-wpe-color-bg, #ffffff);
+  border: 1px solid var(--idb-wpe-color-border, #e2e2e2);
+  border-radius: var(--idb-wpe-radius, 8px);
+  color: var(--idb-wpe-color-text, #1a1a1a);
+  font-family: var(--idb-wpe-font-stack, system-ui, sans-serif);
+  overflow: hidden;
+}
+
+/* -------------------------------------------------
+   2. Alignment variants
+   ------------------------------------------------- */
+.idb-wpe-image-box--align-center {
+  align-items: center;
+  text-align: center;
+}
+
+.idb-wpe-image-box--align-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* -------------------------------------------------
+   3. Size variants
+   ------------------------------------------------- */
+.idb-wpe-image-box__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: calc( var(--idb-wpe-radius, 8px) - 2px );
+  background: var(--idb-wpe-color-border, #e2e2e2);
+}
+
+.idb-wpe-image-box__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.idb-wpe-image-box:hover .idb-wpe-image-box__img {
+  transform: scale( 1.04 );
+}
+
+.idb-wpe-image-box--size-sm .idb-wpe-image-box__image {
+  aspect-ratio: 1 / 1;
+}
+
+.idb-wpe-image-box--size-lg .idb-wpe-image-box__image {
+  aspect-ratio: 16 / 9;
+}
+
+/* -------------------------------------------------
+   4. Content
+   ------------------------------------------------- */
+.idb-wpe-image-box__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.idb-wpe-image-box__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--idb-wpe-image-box-color, var(--idb-wpe-color-text, #1a1a1a));
+}
+
+.idb-wpe-image-box__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--idb-wpe-color-muted, #666666);
+}
+
+/* -------------------------------------------------
+   5. Link overlay (เมื่อมีลิงก์)
+   ------------------------------------------------- */
+.idb-wpe-image-box__link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* -------------------------------------------------
+   6. Responsive – มือถือ (จัดแนวตั้งทั้งหมด)
+   ------------------------------------------------- */
+@media ( max-width: 640px ) {
+  .idb-wpe-image-box,
+  .idb-wpe-image-box--align-right {
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .idb-wpe-image-box__image {
+    width: 100%;
+    max-width: 260px;
+  }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+  .idb-wpe-image-box__img {
+    transition: none;
+  }
+  .idb-wpe-image-box:hover .idb-wpe-image-box__img {
+    transform: none;
+  }
+}
