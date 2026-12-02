@@ -14,7 +14,7 @@ IDB WP Elements รวม Website Elements ที่ใช้งานจริ�
 |--------|-------------|
 | **ชื่อปลั๊กอิน** | IDB WP Elements |
 | **ไฟล์หลัก** | `idb-wp-elements.php` |
-| **เวอร์ชัน** | 2.0.1 |
+| **เวอร์ชัน** | 2.1.0 |
 | **Text Domain** | `idb-wp-elements` |
 | **CSS Prefix** | `idb-wpe-` (ทุก Element ใหม่) |
 | **Post Grid เดิม (legacy)** | ถูกลบออกตามความประสงค์ของผู้ใช้แล้ว (สำรองข้อมูลไว้ภายนอก) — ใช้ Post Grid ใหม่ในหัวข้อ 4.16 แทน |
