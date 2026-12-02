@@ -113,6 +113,22 @@ class IDB_WP_Elements_Updater {
             return $transient;
         }
 
+        /*
+         * WordPress อาจส่งค่า false มาให้ filter นี้ (เช่น ระหว่างการอัปเดต
+         * เมื่อ transient ถูก clear) จึงต้องแปลงเป็น object ก่อนเขียน property
+         * เพื่อป้องกัน Fatal error: Attempt to modify property "response" on bool
+         */
+        $original_transient = $transient;
+        $is_object          = is_object( $transient );
+
+        if ( ! $is_object ) {
+            $transient = (object) array( 'response' => array() );
+        }
+
+        if ( ! isset( $transient->response ) || ! is_array( $transient->response ) ) {
+            $transient->response = array();
+        }
+
         // ถ้ามีข้อมูลอัปเดตอยู่แล้ว ให้ข้าม
         if ( isset( $transient->response[ $this->plugin_file ] ) ) {
             return $transient;
@@ -121,7 +137,7 @@ class IDB_WP_Elements_Updater {
         $response = $this->get_release_data();
 
         if ( is_wp_error( $response ) || empty( $response['tag_name'] ) ) {
-            return $transient;
+            return $is_object ? $transient : $original_transient;
         }
 
         $remote_version = ltrim( $response['tag_name'], 'v' );
@@ -147,6 +163,11 @@ class IDB_WP_Elements_Updater {
                     $remote_version
                 ),
             );
+        }
+
+        // ถ้าเดิมเป็น false และไม่มีอัปเดต ให้คืนค่าเดิมเพื่อไม่ให้กระทบ flow ของ WordPress
+        if ( ! $is_object && empty( $transient->response ) ) {
+            return $original_transient;
         }
 
         return $transient;

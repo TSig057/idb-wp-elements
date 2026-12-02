@@ -598,7 +598,7 @@ function idb_wpe_admin_page_render() {
 
         <h2><?php echo esc_html__( 'เกี่ยวกับปลั๊กอิน', 'idb-wp-elements' ); ?></h2>
         <p><?php echo esc_html__( 'IDB WP Elements รวม Website Elements ที่ใช้งานบ่อยไว้ในปลั๊กอินเดียว โหลด Asset เฉพาะหน้าที่ใช้งานจริง รองรับ Responsive Design และอัปเดตผ่าน Git Repository', 'idb-wp-elements' ); ?></p>
-        <p><strong><?php echo esc_html__( 'เวอร์ชัน:', 'idb-wp-elements' ); ?></strong> 2.1.0</p>
+        <p><strong><?php echo esc_html__( 'เวอร์ชัน:', 'idb-wp-elements' ); ?></strong> 2.1.1</p>
         <p><strong><?php echo esc_html__( 'Text Domain:', 'idb-wp-elements' ); ?></strong> idb-wp-elements</p>
     </div>
 
