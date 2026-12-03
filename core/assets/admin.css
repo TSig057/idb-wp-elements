@@ -1,0 +1,484 @@
+/*
+ * IDB WP Elements – Admin UI (v1.0.0)
+ * โหลดเฉพาะหน้า Admin ของปลั๊กอินนี้เท่านั้น
+ * คลาสขึ้นต้นด้วย idb-wpe- ทั้งหมด (ไม่มีการเขียนทับ Tag โดยตรง)
+ */
+
+/* -------------------------------------------------
+   1. Page shell
+   ------------------------------------------------- */
+.idb-wpe-admin-wrap {
+  max-width: 1180px;
+  padding-right: 20px;
+}
+
+.idb-wpe-admin-intro {
+  max-width: 860px;
+  margin: 0.5rem 0 0;
+  color: #50575e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------
+   2. Tabs
+   ------------------------------------------------- */
+.idb-wpe-tabs {
+  margin-top: 1.5rem;
+}
+
+.idb-wpe-tabs__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #c3c4c7;
+}
+
+.idb-wpe-tabs__tab {
+  position: relative;
+  margin: 0 0 -1px;
+  padding: 0.75rem 1.35rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  color: #50575e;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.idb-wpe-tabs__tab:hover,
+.idb-wpe-tabs__tab:focus {
+  background: #f0f0f1;
+  color: #1d2327;
+}
+
+.idb-wpe-tabs__tab:focus-visible {
+  outline: 2px solid #2271b1;
+  outline-offset: -2px;
+}
+
+.idb-wpe-tabs__tab.is-active {
+  background: #ffffff;
+  border-color: #c3c4c7;
+  color: #1d2327;
+  box-shadow: 0 -2px 0 #2271b1 inset;
+}
+
+.idb-wpe-panel {
+  display: none;
+}
+
+.idb-wpe-panel.is-active {
+  display: block;
+}
+
+/* -------------------------------------------------
+   3. Cards / sections
+   ------------------------------------------------- */
+.idb-wpe-card {
+  margin-top: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  background: #ffffff;
+  border: 1px solid #dcdcde;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.idb-wpe-card__title {
+  margin: 0 0 0.35rem;
+  padding: 0;
+  color: #1d2327;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.idb-wpe-card__desc {
+  max-width: 880px;
+  margin: 0 0 1rem;
+  padding: 0;
+  color: #50575e;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.idb-wpe-card__footer {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f1;
+}
+
+/* -------------------------------------------------
+   4. Elements table
+   ------------------------------------------------- */
+.idb-wpe-table-scroll {
+  width: 100%;
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+}
+
+.idb-wpe-elements-table {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.idb-wpe-elements-table thead th {
+  padding: 14px 18px;
+  background: #f6f7f7;
+  border-bottom: 1px solid #dcdcde;
+  color: #1d2327;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.idb-wpe-elements-table tbody td,
+.idb-wpe-elements-table tbody th {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f0f1;
+  color: #1d2327;
+  font-size: 13px;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.idb-wpe-elements-table tbody tr:last-child td,
+.idb-wpe-elements-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.idb-wpe-elements-table tbody tr:hover td,
+.idb-wpe-elements-table tbody tr:hover th {
+  background: #f9fafb;
+}
+
+.idb-wpe-elements-table th.idb-wpe-cell-check,
+.idb-wpe-elements-table td.idb-wpe-cell-check {
+  width: 118px;
+  padding-right: 18px;
+  padding-left: 18px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.idb-wpe-elements-table .idb-wpe-cell-check input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.idb-wpe-elements-table .idb-wpe-cell-name {
+  min-width: 150px;
+  font-weight: 600;
+}
+
+.idb-wpe-elements-table .idb-wpe-cell-shortcode {
+  min-width: 210px;
+}
+
+.idb-wpe-elements-table .idb-wpe-cell-status {
+  width: 120px;
+  white-space: nowrap;
+}
+
+.idb-wpe-code {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  background: #f0f0f1;
+  border-radius: 4px;
+  color: #1d2327;
+  font-size: 12px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.idb-wpe-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.idb-wpe-badge--on {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.idb-wpe-badge--off {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* -------------------------------------------------
+   5. Git settings
+   ------------------------------------------------- */
+.idb-wpe-git-table th,
+.idb-wpe-git-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f0f1;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+  vertical-align: top;
+}
+
+.idb-wpe-git-table th {
+  width: 260px;
+  color: #1d2327;
+  font-weight: 600;
+}
+
+.idb-wpe-git-table tr:last-child th,
+.idb-wpe-git-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.idb-wpe-git-table .idb-wpe-git-table__field {
+  width: 100%;
+  max-width: 460px;
+}
+
+.idb-wpe-status-ok {
+  color: #047857;
+  font-weight: 600;
+}
+
+.idb-wpe-status-warn {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.idb-wpe-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 1rem 0 0;
+}
+
+/* -------------------------------------------------
+   6. Shortcode Generator
+   ------------------------------------------------- */
+.idb-wpe-generator {
+  width: 100%;
+}
+
+.idb-wpe-gen-notice {
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1rem;
+  background: #f0f6fc;
+  border-left: 4px solid #2271b1;
+  border-radius: 4px;
+  color: #1d2327;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.idb-wpe-gen-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+  min-width: 0;
+}
+
+.idb-wpe-gen-field label {
+  color: #1d2327;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.idb-wpe-gen-field input[type="text"],
+.idb-wpe-gen-field input[type="url"],
+.idb-wpe-gen-field input[type="number"],
+.idb-wpe-gen-field select,
+.idb-wpe-gen-field textarea,
+.idb-wpe-gen-output textarea {
+  width: 100%;
+  max-width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.idb-wpe-gen-field select {
+  font-family: inherit;
+}
+
+.idb-wpe-gen-field--element {
+  max-width: 380px;
+}
+
+.idb-wpe-gen-field--wide {
+  grid-column: 1 / -1;
+}
+
+.idb-wpe-gen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.25rem;
+}
+
+.idb-wpe-gen-group {
+  display: none;
+}
+
+.idb-wpe-gen-group.is-active {
+  display: block;
+}
+
+.idb-wpe-gen-output {
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #f0f0f1;
+}
+
+.idb-wpe-gen-output label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #1d2327;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.idb-wpe-gen-output textarea {
+  padding: 0.75rem;
+  background: #f6f7f7;
+  color: #1d2327;
+  line-height: 1.6;
+}
+
+.idb-wpe-gen-output__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.85rem 0 0;
+}
+
+/* -------------------------------------------------
+   7. Icon picker
+   ------------------------------------------------- */
+.idb-wpe-icon-picker {
+  padding: 0.85rem;
+  background: #f9fafb;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+}
+
+.idb-wpe-icon-picker__search {
+  width: 100%;
+  margin-bottom: 0.85rem;
+}
+
+.idb-wpe-icon-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 0.5rem;
+  max-height: 320px;
+  padding: 0.25rem;
+  overflow-y: auto;
+}
+
+.idb-wpe-icon-picker__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 72px;
+  padding: 0.5rem 0.25rem;
+  background: #ffffff;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  color: #1d2327;
+  font-size: 12px;
+  line-height: 1.2;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.idb-wpe-icon-picker__item:hover,
+.idb-wpe-icon-picker__item:focus-visible {
+  border-color: #2271b1;
+  outline: 2px solid #2271b1;
+  outline-offset: -2px;
+}
+
+.idb-wpe-icon-picker__item.is-selected {
+  background: #f0f6fc;
+  border-color: #2271b1;
+  box-shadow: 0 0 0 1px #2271b1 inset;
+}
+
+.idb-wpe-icon-picker__svg {
+  width: 28px;
+  height: 28px;
+}
+
+.idb-wpe-icon-picker__name {
+  display: block;
+  text-align: center;
+}
+
+.idb-wpe-icon-picker__item[hidden] {
+  display: none;
+}
+
+/* -------------------------------------------------
+   8. Plugin footer
+   ------------------------------------------------- */
+.idb-wpe-admin-footer {
+  margin-top: 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid #dcdcde;
+  color: #646970;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.idb-wpe-admin-footer__strong {
+  color: #1d2327;
+}
+
+/* -------------------------------------------------
+   9. Responsive
+   ------------------------------------------------- */
+@media (max-width: 782px) {
+  .idb-wpe-gen-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .idb-wpe-card {
+    padding: 1.25rem;
+  }
+
+  .idb-wpe-git-table th {
+    width: auto;
+  }
+
+  .idb-wpe-tabs__tab {
+    padding: 0.65rem 0.9rem;
+    font-size: 13px;
+  }
+}

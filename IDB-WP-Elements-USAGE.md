@@ -7,14 +7,14 @@
 
 ## 1. ภาพรวม
 
-IDB WP Elements รวม Website Elements ที่ใช้งานจริงไว้ในปลั๊กอินเดียว (17 Elements)
+IDB WP Elements รวม Website Elements ที่ใช้งานจริงไว้ในปลั๊กอินเดียว (18 Elements)
 ทุก Element สามารถนำกลับมาใช้ซ้ำได้หลายหน้าผ่าน **Shortcode** โหลด Asset (CSS/JS) เฉพาะหน้าที่มีการใช้งานจริงเท่านั้น รองรับ Responsive Design (Desktop, Tablet, Mobile)
 
 | รายการ | รายละเอียด |
 |--------|-------------|
 | **ชื่อปลั๊กอิน** | IDB WP Elements |
 | **ไฟล์หลัก** | `idb-wp-elements.php` |
-| **เวอร์ชัน** | 2.2.1 |
+| **เวอร์ชัน** | 2.3.0 |
 | **Text Domain** | `idb-wp-elements` |
 | **CSS Prefix** | `idb-wpe-` (ทุก Element ใหม่) |
 | **Post Grid เดิม (legacy)** | ถูกลบออกตามความประสงค์ของผู้ใช้แล้ว (สำรองข้อมูลไว้ภายนอก) — ใช้ Post Grid ใหม่ในหัวข้อ 4.16 แทน |
@@ -26,7 +26,7 @@ IDB WP Elements รวม Website Elements ที่ใช้งานจริ�
 1. วางโฟลเดอร์ `IDB WP Elements/` ไว้ที่ `wp-content/plugins/`
 2. ไปที่ **Plugins → Activate “IDB WP Elements”**
 3. ใส่ shortcode ตัวอย่างในหน้า/บทความ หรือในไฟล์ theme ผ่าน `do_shortcode()`
-4. (แนะนำ) ไปที่เมนู **IDB WP Elements** ใน WordPress Admin เพื่อเปิด/ปิดการใช้งานแต่ละ Element และดูรายการ Shortcode ตัวอย่าง
+4. (แนะนำ) ไปที่เมนู **IDB WP Elements** ใน WordPress Admin เพื่อเปิด/ปิดการใช้งานแต่ละ Element ตั้งค่า Git Update และสร้าง Shortcode (แบ่งเป็น 3 แท็บ)
 
 > CSS/JS จะโหลด **เฉพาะหน้าที่ใช้ shortcode ของ Element นั้น** เท่านั้น (Conditional Asset Loading) ไม่โหลดทุกหน้า
 
@@ -53,6 +53,7 @@ IDB WP Elements รวม Website Elements ที่ใช้งานจริ�
 | 15 | Post Grid | `[idb_wpe_post_grid]` / `[idb_post_grid]` | WP_Query | Grid/Masonry บทความ พร้อมรูปสัดส่วน 4:3 |
 | 16 | Image Grid | `[idb_wpe_image_grid]` | Attachment IDs | แกลเลอรีรูปภาพ Grid/Masonry |
 | 17 | Card Box Grid | `[idb_wpe_card_grid]` + `[idb_wpe_card_item]` | Nested Shortcode | การ์ดเนื้อหาที่กำหนดเอง Grid/Masonry |
+| 18 | Hero Section | `[idb_wpe_hero]` | Pure CSS | Hero 3 รูปแบบ (split/center/minimal), Badge, ปุ่ม, Overlay, ปรับสี/ความสูง |
 
 ---
 
@@ -459,6 +460,45 @@ file-text, book-open, help-circle, info, alert-circle
 
 ---
 
+### 4.20 Hero Section — `[idb_wpe_hero]`
+
+Hero Section แบบ Pure CSS (ไม่ใช้ JS) รองรับ 3 Layout และโหลด `hero.css` เฉพาะหน้าที่มี Shortcode นี้
+
+```
+[idb_wpe_hero layout="split" badge="โปรโมชั่น" title="หัวข้อหลัก" title_tag="h1" subtitle="คำโปรยสั้น ๆ" image="12" btn_text="อ่านต่อ" btn_url="https://example.com" btn2_text="ติดต่อเรา" btn2_url="https://example.com/contact" overlay="0.5" min_height="420px"]
+```
+
+| Attribute | ค่าที่รับ | Default | หมายเหตุ |
+|-----------|-----------|---------|----------|
+| `layout` | `split`, `center`, `minimal` | `split` | รูปแบบการจัดวาง |
+| `badge` | ข้อความ | `''` | ป้ายเล็กเหนือหัวข้อ |
+| `title` | ข้อความ | `''` | หัวข้อหลัก |
+| `title_tag` | `h1`–`h6` | `h1` | Tag ของหัวข้อ |
+| `subtitle` | ข้อความ | `''` | คำโปรย |
+| `image` | Attachment ID หรือ URL | `''` | รูปภาพ (split = รูปด้านขวา, center = พื้นหลังเต็ม) |
+| `btn_text` | ข้อความ | `''` | ข้อความปุ่มหลัก (แสดงเมื่อมีทั้งข้อความและ URL) |
+| `btn_url` | URL | `''` | ลิงก์ปุ่มหลัก |
+| `btn2_text` | ข้อความ | `''` | ข้อความปุ่มรอง |
+| `btn2_url` | URL | `''` | ลิงก์ปุ่มรอง |
+| `overlay` | `0`–`1` | `0.5` | ความเข้ม Overlay ของ layout `center` (ใช้เมื่อมีรูป) |
+| `min_height` | CSS length เช่น `420px`, `60vh`, `30rem` | `420px` | ความสูงขั้นต่ำ (`minimal` ใช้ padding กระชับ และใช้ค่านี้เมื่อระบุเท่านั้น) |
+| `bg_color` | hex color | `''` | สีพื้นหลัง (ถ้าเว้นว่างจะใช้ค่าเริ่มต้นของแต่ละ Layout) |
+| `text_color` | hex color | `''` | สีข้อความ |
+
+**Layout ที่รองรับ**
+
+| Layout | ลักษณะ |
+|--------|--------|
+| `split` | ข้อความและปุ่มอยู่ซ้าย รูปอยู่ขวา และพับเป็นคอลัมน์เดียวบนมือถือ |
+| `center` | รูปเป็นพื้นหลังเต็มพื้นที่ พร้อม Overlay ปรับความเข้มได้ และข้อความ/ปุ่มจัดกึ่งกลาง |
+| `minimal` | แบนเนอร์หัวหน้าเพจกระชับ พื้นหลังเรียบ/ไล่เฉด พร้อม Badge + หัวข้อ + คำโปรย |
+
+> `minimal` ไม่แสดงรูปและปุ่ม (ตามรูปแบบแบนเนอร์กระชับ) — ใช้ `badge`, `title`, `subtitle`, `bg_color`, `text_color`
+> `image` รองรับทั้ง Attachment ID (แนะนำ เพื่อให้ได้ `srcset`) และ URL ตรง
+> CSS ทั้งหมดอยู่ภายใต้คลาส `idb-wpe-hero*` และโหลดเฉพาะหน้าที่มี `[idb_wpe_hero]`
+
+---
+
 ## 5. การใช้ในไฟล์ Theme (do_shortcode)
 
 ```php
@@ -481,21 +521,22 @@ echo do_shortcode( '[idb_wpe_tabs tabs="แท็บที่ 1|เนื้อ�
 
 ## 6. การตั้งค่าใน WordPress Admin
 
-เมนู **IDB WP Elements** (ระดับบนในแถบเมนูด้านซ้าย) ประกอบด้วย:
+เมนู **IDB WP Elements** (ระดับบนในแถบเมนูด้านซ้าย) แบ่งการทำงานเป็น **3 แท็บ** ด้วย Pure CSS/JS ขนาดเบา (ไม่ใช้ Framework):
 
-### 6.1 เปิด/ปิดการใช้งาน Elements
-- ตารางแสดง Element ทั้ง 17 ตัว พร้อม checkbox เปิด/ปิด
+### 6.1 แท็บ "Shortcode Generator" (แท็บเริ่มต้น)
+- เลือก Element แล้วกรอกค่า ระบบสร้าง Shortcode สด ๆ ด้วย Vanilla JS (ไม่มีการส่ง AJAX)
+- รองรับ **Post Grid**, **Image Slider** และ **Hero Section** รวมถึง Icon, Icon Box, Image Grid และ Card Box Grid
+- มีปุ่ม **Copy** และ **Reset**
+- แสดงขนาดภาพแนะนำ: 4:3 = 800×600 px (หรือ 1200×900 px), 16:9 = 1280×720 px, 1:1 = 800×800 px
+- CSS/JS ของ Generator โหลดเฉพาะหน้า Admin ของปลั๊กอินนี้เท่านั้น
+
+### 6.2 แท็บ "Elements" (เปิด/ปิดการใช้งาน)
+- ตารางแสดง Element ทั้ง 18 ตัว (รวม **Hero Section**) พร้อม checkbox เปิด/ปิด
 - ถ้าปิด Element ใด จะไม่โหลด CSS/JS ของ Element นั้น และ shortcode จะไม่แสดงผลบนหน้าเว็บ
 - ค่าเริ่มต้น: เปิดใช้งานทุก Element
+- ปรับ UI ตารางให้มี padding พอดี อ่านง่าย และไม่เบียดขอบ/เส้นตาราง
 
-### 6.2 Shortcode Generator
-- เลือก Element ได้ 5 ตัว: Icon, Icon Box, Post Grid, Image Grid, Card Box Grid
-- กรอกค่าแล้วระบบสร้าง Shortcode สด ๆ ด้วย Vanilla JS (ไม่มีการส่ง AJAX)
-- มีปุ่ม **Copy** และ **Reset**
-- JS ของ Generator โหลดเฉพาะหน้า Admin ของปลั๊กอินนี้เท่านั้น
-- แสดงขนาดภาพแนะนำ: 4:3 = 800×600 px (หรือ 1200×900 px), 16:9 = 1280×720 px, 1:1 = 800×800 px
-
-### 6.3 การตั้งค่าอัปเดตผ่าน Git Repository (Phase 5)
+### 6.3 แท็บ "Git Update"
 ระบุข้อมูล Git Repository ของปลั๊กอินเพื่อรับการแจ้งเตือนเวอร์ชันใหม่และอัปเดตผ่านหน้า Plugins ของ WordPress ได้โดยตรง
 
 | ฟิลด์ | หมายเหตุ |
@@ -505,10 +546,9 @@ echo do_shortcode( '[idb_wpe_tabs tabs="แท็บที่ 1|เนื้อ�
 | Access Token | สำหรับ Private Repo ให้สร้าง Personal Access Token และวางไว้ที่นี่ (Public Repo เว้นว่างได้) |
 
 หลังบันทึก ปลั๊กอินจะเช็กเวอร์ชันจาก GitHub Releases API และแจ้งอัปเดตในหน้า Plugins อัตโนมัติ  
-หากเพิ่งมี Release ใหม่แต่ยังไม่เห็นอัปเดต ให้กดปุ่ม **“ล้างแคชและตรวจหาอัปเดตใหม่”** ในหน้าตั้งค่า (ระบบจะล้าง transient และพาไปหน้า Plugins พร้อมตรวจใหม่ทันที)
+หากเพิ่งมี Release ใหม่แต่ยังไม่เห็นอัปเดต ให้กดปุ่ม **“ล้างแคชและตรวจหาอัปเดตใหม่”** ในแท็บนี้ (ระบบจะล้าง transient และพาไปหน้า Plugins พร้อมตรวจใหม่ทันที)
 
-### 6.4 รายการ Shortcode ตัวอย่าง
-แสดงรายการ shortcode ทั้งหมดพร้อมปุ่มคัดลอก สามารถคัดลอกไปวางในเนื้อหาหน้าหรือบทความได้ทันที
+> ไม่มีส่วนรายการ Shortcode ตัวอย่างแยกหรือ Popup แล้ว เนื่องจากแท็บ Generator และตารางเปิด/ปิด Elements ครอบคลุมการใช้งานทั้งหมด
 
 ---
 
@@ -567,16 +607,21 @@ IDB WP Elements/
 ├── core/
 │   ├── core-loader.php              ← Core Loader (จัดการ Shortcode + Conditional Asset Loading)
 │   ├── icons.php                    ← คลังไอคอน Inline SVG กลาง (55 ไอคอน)
-│   ├── admin.php                    ← หน้าเมนู IDB WP Elements (Phase 4 + Phase 5 Git settings)
+│   ├── admin.php                    ← หน้าเมนู IDB WP Elements (3 Tabs: Generator / Elements / Git Update)
 │   ├── updater.php                  ← Git Updater (เช็กเวอร์ชันจาก GitHub Releases API)
 │   ├── assets/
-│   │   └── admin-generator.js       ← Shortcode Generator (โหลดเฉพาะหน้า Admin)
+│   │   ├── admin.css                ← Admin UI (Tabs / ตาราง / Generator) โหลดเฉพาะหน้าปลั๊กอิน
+│   │   ├── admin-generator.js       ← Shortcode Generator + Tabs (โหลดเฉพาะหน้า Admin)
+│   │   └── index.php                ← Security
 │   └── index.php                    ← Security
 ├── elements/
 │   ├── index.php                    ← Security
 │   ├── assets/
 │   │   ├── idb-wpe-base.css         ← Shared Base CSS (ตัวแปร CSS, box-sizing, responsive base)
 │   │   └── index.php                ← Security
+│   ├── hero/                        ← Hero Section (Pure CSS)
+│   │   ├── hero.php
+│   │   └── assets/hero.css
 │   ├── icon/                        ← ไอคอนเดี่ยว
 │   ├── icon-box/                    ← Phase 1
 │   ├── image-box/                   ← Phase 1

@@ -4,20 +4,21 @@
 
 ออกแบบด้วย PHP + Pure CSS + Vanilla JS เพื่อให้โหลดเร็ว แยก Asset เฉพาะหน้าที่ใช้งานจริง รองรับ Responsive Design และไม่ชนกับ Theme
 
-**เวอร์ชันปัจจุบัน:** 2.2.1
+**เวอร์ชันปัจจุบัน:** 2.3.0
 
 ---
 
 ## คุณสมบัติเด่น
 
-- **17 Elements** ครบสำหรับการสร้างหน้าเว็บทั่วไป
+- **18 Elements** ครบสำหรับการสร้างหน้าเว็บทั่วไป
 - **Icon Library** — Inline SVG 55 ไอคอน พร้อม Icon Picker ในหน้า Admin
 - **Shortcode-based** — วางในหน้า/บทความ หรือเรียกผ่าน `do_shortcode()` ใน Theme
 - **Conditional Asset Loading** — โหลด CSS/JS เฉพาะหน้าที่มี Shortcode ของ Element นั้น
 - **ไม่ใช้ jQuery / Framework ภายนอก** — Vanilla JS ขนาดเล็ก
 - **Responsive** — รองรับ Desktop, Tablet และ Mobile
 - **Accessibility** — ARIA, Keyboard Navigation และ `prefers-reduced-motion`
-- **Admin Settings** — เปิด/ปิด Element ที่ไม่ต้องการได้จากหน้า WordPress Admin
+- **Admin Settings** — 3 แท็บ: Shortcode Generator / Elements / Git Update
+- **Hero Section** — Hero 3 รูปแบบ (split/center/minimal) แบบ Pure CSS
 - **Git Update** — ตรวจสอบเวอร์ชันใหม่จาก GitHub Releases และอัปเดตผ่านหน้า Plugins ของ WordPress
 
 ---
@@ -43,6 +44,7 @@
 | 15 | Post Grid | `[idb_wpe_post_grid]` / `[idb_post_grid]` | Grid/Masonry บทความ พร้อมรูป 4:3 |
 | 16 | Image Grid | `[idb_wpe_image_grid]` | แกลเลอรีรูปจาก Attachment IDs |
 | 17 | Card Box Grid | `[idb_wpe_card_grid]` + `[idb_wpe_card_item]` | การ์ดเนื้อหาที่กำหนดเอง |
+| 18 | Hero Section | `[idb_wpe_hero]` | Hero 3 รูปแบบ (split/center/minimal) พร้อม Badge / Overlay / ปุ่ม |
 
 ---
 
@@ -58,7 +60,7 @@
 
 1. คัดลอกโฟลเดอร์ปลั๊กอินไปยัง `wp-content/plugins/` (หรือติดตั้งผ่านไฟล์ ZIP)
 2. ไปที่ **Plugins → Activate “IDB WP Elements”**
-3. ไปที่เมนู **IDB WP Elements** ใน WordPress Admin เพื่อเปิด/ปิด Element และดู Shortcode ตัวอย่าง
+3. ไปที่เมนู **IDB WP Elements** ใน WordPress Admin เพื่อสร้าง Shortcode, เปิด/ปิด Element และตั้งค่า Git Update (3 แท็บ)
 4. วาง Shortcode ในหน้า/บทความที่ต้องการ
 
 > CSS/JS จะโหลดเฉพาะหน้าที่มีการใช้ Shortcode ของ Element นั้นเท่านั้น
@@ -112,6 +114,15 @@
 [idb_wpe_image_slider images="img1.jpg|คำอธิบาย1;img2.jpg|คำอธิบาย2" autoplay="yes" interval="5000"]
 ```
 
+### Hero Section
+
+```
+[idb_wpe_hero layout="split" badge="โปรโมชั่น" title="หัวข้อหลัก" subtitle="คำโปรยสั้น ๆ" image="12" btn_text="อ่านต่อ" btn_url="https://example.com" overlay="0.5" min_height="420px"]
+```
+
+> Layout: `split` (ข้อความซ้าย/รูปขวา), `center` (พื้นหลังเต็ม + Overlay), `minimal` (แบนเนอร์กระชับ)<br>
+> `image` รองรับทั้ง Attachment ID และ URL — ดู Attribute ทั้งหมดใน `IDB-WP-Elements-USAGE.md` หัวข้อ 4.20
+
 ### Related Posts
 
 ```
@@ -148,11 +159,11 @@ echo do_shortcode( '[idb_wpe_icon_box icon="star" title="บริการ" tex
 
 ## Admin Settings
 
-เมนู **IDB WP Elements** ประกอบด้วย:
+เมนู **IDB WP Elements** แบ่งเป็น 3 แท็บ (Pure CSS/JS):
 
-- **เปิด/ปิด Element** — Element ที่ปิดจะไม่โหลด CSS/JS และ Shortcode จะไม่แสดงผล
-- **Git Update Settings** — ระบุ GitHub Owner, Repository และ Access Token (สำหรับ Private Repo)
-- **Shortcode Reference** — ตัวอย่าง Shortcode พร้อมปุ่มคัดลอก
+- **Shortcode Generator** (แท็บเริ่มต้น) — สร้าง Shortcode สด ๆ ด้วย Vanilla JS พร้อมปุ่ม Copy / Reset รองรับ Post Grid, Image Slider, Hero Section และ Element อื่น ๆ
+- **Elements** — เปิด/ปิด Element ทั้ง 18 ตัว (Element ที่ปิดจะไม่โหลด CSS/JS และ Shortcode จะไม่แสดงผล)
+- **Git Update** — ระบุ GitHub Owner, Repository และ Access Token (สำหรับ Private Repo) พร้อมปุ่มล้างแคชและตรวจหาอัปเดตใหม่
 
 ---
 
@@ -162,7 +173,7 @@ echo do_shortcode( '[idb_wpe_icon_box icon="star" title="บริการ" tex
 
 1. ไปที่ **IDB WP Elements → การตั้งค่าอัปเดตผ่าน Git Repository**
 2. ใส่ Owner, Repository และ Access Token (ถ้าเป็น Private Repo)
-3. สร้าง GitHub Release โดยใช้ Tag รูปแบบ `v2.2.1` (หรือใหม่กว่า)
+3. สร้าง GitHub Release โดยใช้ Tag รูปแบบ `v2.3.0` (หรือใหม่กว่า)
 4. WordPress จะแจ้งเตือนอัปเดตในหน้า **Plugins**
 
 หาก Release ไม่มีไฟล์ ZIP แนบ ระบบจะใช้ ZIP ของ Tag นั้นโดยอัตโนมัติ
@@ -179,12 +190,14 @@ idb-wp-elements/
 ├── core/
 │   ├── core-loader.php          ← Core Loader / Shared Assets / Image Sizes
 │   ├── icons.php                ← คลังไอคอน Inline SVG 55 ไอคอน
-│   ├── admin.php                ← หน้า Settings + Shortcode Generator
+│   ├── admin.php                ← หน้า Settings 3 Tabs + Shortcode Generator
 │   ├── updater.php              ← Git Update (GitHub Releases)
 │   └── assets/
-│       └── admin-generator.js   ← Generator JS (โหลดเฉพาะหน้า Admin)
+│       ├── admin.css            ← Admin UI (โหลดเฉพาะหน้าปลั๊กอิน)
+│       └── admin-generator.js   ← Generator + Tabs JS (โหลดเฉพาะหน้า Admin)
 └── elements/
     ├── assets/idb-wpe-base.css  ← Shared Base CSS
+    ├── hero/                    ← Hero Section (Pure CSS)
     ├── icon/
     ├── icon-box/
     ├── image-box/

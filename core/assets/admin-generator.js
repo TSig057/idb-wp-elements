@@ -1,12 +1,132 @@
 /*
- * IDB WP Elements – Admin Shortcode Generator (Vanilla JS)
+ * IDB WP Elements – Admin UI (Vanilla JS)
+ * - Tabs: Shortcode Generator / Elements / Git Update
+ * - Shortcode Generator (สร้าง Shortcode สด ๆ ไม่ยิง AJAX)
  * โหลดเฉพาะหน้า Admin ของปลั๊กอินนี้เท่านั้น
  */
 
 ( function() {
     'use strict';
 
-    function init() {
+    var strings = window.idbWpeAdmin || {};
+
+    function copyTextToClipboard( text, onSuccess, onFallback ) {
+        if ( navigator.clipboard && window.isSecureContext ) {
+            navigator.clipboard.writeText( text ).then( onSuccess, onFallback );
+            return;
+        }
+
+        onFallback();
+    }
+
+    function fallbackCopyText( text ) {
+        var textarea = document.createElement( 'textarea' );
+
+        textarea.value = text;
+        textarea.setAttribute( 'readonly', 'readonly' );
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild( textarea );
+        textarea.select();
+        textarea.setSelectionRange( 0, textarea.value.length );
+
+        var copied = false;
+
+        try {
+            copied = document.execCommand( 'copy' );
+        } catch ( err ) {
+            copied = false;
+        }
+
+        document.body.removeChild( textarea );
+
+        return copied;
+    }
+
+    /* -------------------------------------------------
+       1. Tabs
+       ------------------------------------------------- */
+    function initTabs() {
+        var root = document.querySelector( '[data-idb-wpe-tabs]' );
+
+        if ( ! root ) {
+            return;
+        }
+
+        var tabs   = Array.prototype.slice.call( root.querySelectorAll( '.idb-wpe-tabs__tab' ) );
+        var panels = Array.prototype.slice.call( root.querySelectorAll( '.idb-wpe-panel' ) );
+
+        if ( ! tabs.length ) {
+            return;
+        }
+
+        function activate( tab, moveFocus ) {
+            var target = tab.getAttribute( 'data-tab' );
+
+            for ( var i = 0; i < tabs.length; i++ ) {
+                var isActive = tabs[ i ] === tab;
+
+                tabs[ i ].classList.toggle( 'is-active', isActive );
+                tabs[ i ].setAttribute( 'aria-selected', isActive ? 'true' : 'false' );
+                tabs[ i ].setAttribute( 'tabindex', isActive ? '0' : '-1' );
+            }
+
+            for ( var j = 0; j < panels.length; j++ ) {
+                var isTarget = panels[ j ].id === 'idb-wpe-panel-' + target;
+
+                panels[ j ].classList.toggle( 'is-active', isTarget );
+                panels[ j ].hidden = ! isTarget;
+            }
+
+            if ( moveFocus ) {
+                tab.focus();
+            }
+
+            if ( window.history && window.history.replaceState && window.URL ) {
+                try {
+                    var url = new URL( window.location.href );
+
+                    url.searchParams.set( 'tab', target );
+                    window.history.replaceState( null, '', url.toString() );
+                } catch ( err ) {
+                    // ไม่เป็นไร: URL ยังใช้งานได้ตามปกติ
+                }
+            }
+        }
+
+        for ( var i = 0; i < tabs.length; i++ ) {
+            ( function( tab, index ) {
+                tab.addEventListener( 'click', function() {
+                    activate( tab, false );
+                } );
+
+                tab.addEventListener( 'keydown', function( event ) {
+                    var next = null;
+
+                    if ( 'ArrowRight' === event.key ) {
+                        next = tabs[ ( index + 1 ) % tabs.length ];
+                    } else if ( 'ArrowLeft' === event.key ) {
+                        next = tabs[ ( index - 1 + tabs.length ) % tabs.length ];
+                    } else if ( 'Home' === event.key ) {
+                        next = tabs[ 0 ];
+                    } else if ( 'End' === event.key ) {
+                        next = tabs[ tabs.length - 1 ];
+                    }
+
+                    if ( next ) {
+                        event.preventDefault();
+                        activate( next, true );
+                    }
+                } );
+            } )( tabs[ i ], i );
+        }
+    }
+
+    /* -------------------------------------------------
+       2. Shortcode Generator
+       ------------------------------------------------- */
+    function initGenerator() {
         var generator = document.getElementById( 'idb-wpe-generator' );
 
         if ( ! generator ) {
@@ -17,18 +137,28 @@
         var output        = document.getElementById( 'idb-wpe-gen-output' );
         var copyButton    = document.getElementById( 'idb-wpe-gen-copy' );
         var resetButton   = document.getElementById( 'idb-wpe-gen-reset' );
+        var copyLabel     = copyButton ? copyButton.textContent : '';
         var groups        = generator.querySelectorAll( '.idb-wpe-gen-group' );
 
         var shortcodeMap = {
-            'icon'      : 'idb_wpe_icon',
-            'icon-box'  : 'idb_wpe_icon_box',
-            'post-grid' : 'idb_wpe_post_grid',
-            'image-grid': 'idb_wpe_image_grid',
-            'card-grid' : 'idb_wpe_card_grid'
+            'post-grid'   : 'idb_wpe_post_grid',
+            'image-slider': 'idb_wpe_image_slider',
+            'hero'        : 'idb_wpe_hero',
+            'icon'        : 'idb_wpe_icon',
+            'icon-box'    : 'idb_wpe_icon_box',
+            'image-grid'  : 'idb_wpe_image_grid',
+            'card-grid'   : 'idb_wpe_card_grid'
         };
 
         function escapeAttr( value ) {
-            return String( value ).replace( /"/g, '&quot;' );
+            return String( value )
+                .replace( /"/g, '&quot;' )
+                .replace( /</g, '&lt;' )
+                .replace( />/g, '&gt;' );
+        }
+
+        function normalizeValue( value ) {
+            return String( value ).replace( /\s*\r?\n\s*/g, ' ' ).trim();
         }
 
         function getActiveGroup() {
@@ -53,7 +183,7 @@
                     continue;
                 }
 
-                var value = field.value.trim();
+                var value = normalizeValue( field.value );
 
                 if ( '' === value ) {
                     continue;
@@ -81,7 +211,7 @@
                 var attrs = [];
 
                 for ( var j = 0; j < keys.length; j++ ) {
-                    var value = parts[ j ] ? parts[ j ].trim() : '';
+                    var value = parts[ j ] ? normalizeValue( parts[ j ] ) : '';
 
                     if ( '' !== value ) {
                         attrs.push( keys[ j ] + '="' + escapeAttr( value ) + '"' );
@@ -194,7 +324,7 @@
         }
 
         function reset() {
-            elementSelect.value = elementSelect.getAttribute( 'data-default' ) || 'icon';
+            elementSelect.value = elementSelect.getAttribute( 'data-default' ) || 'post-grid';
 
             for ( var i = 0; i < groups.length; i++ ) {
                 var fields = groups[ i ].querySelectorAll( '[data-attr]' );
@@ -215,58 +345,60 @@
         }
 
         function copiedState() {
-            var original = copyButton.textContent;
-            copyButton.textContent = 'คัดลอกแล้ว';
+            copyButton.textContent = strings.copiedText || 'คัดลอกแล้ว';
             window.setTimeout( function() {
-                copyButton.textContent = original;
+                copyButton.textContent = copyLabel || strings.copyText || 'Copy';
             }, 1500 );
         }
 
-        function fallbackCopy() {
-            output.focus();
-            output.select();
-            output.setSelectionRange( 0, output.value.length );
-
-            try {
-                document.execCommand( 'copy' );
-                copiedState();
-            } catch ( err ) {
-                // ไม่ทำอะไร: ผู้ใช้ยังคัดลอกเองได้
-            }
-        }
-
-        elementSelect.addEventListener( 'change', function() {
-            toggleGroups();
-            syncIconPickers();
-            update();
-        });
-
-        generator.addEventListener( 'input', update );
-        generator.addEventListener( 'change', update );
-
-        copyButton.addEventListener( 'click', function() {
+        function copyOutput() {
             var text = output.value;
 
             if ( ! text ) {
                 return;
             }
 
-            if ( navigator.clipboard && window.isSecureContext ) {
-                navigator.clipboard.writeText( text ).then( copiedState, fallbackCopy );
-            } else {
-                fallbackCopy();
-            }
-        });
+            copyTextToClipboard(
+                text,
+                copiedState,
+                function() {
+                    output.focus();
+                    output.select();
+                    output.setSelectionRange( 0, output.value.length );
 
+                    if ( fallbackCopyText( text ) ) {
+                        copiedState();
+                    }
+                }
+            );
+        }
+
+        elementSelect.addEventListener( 'change', function() {
+            toggleGroups();
+            syncIconPickers();
+            update();
+        } );
+
+        generator.addEventListener( 'input', update );
+        generator.addEventListener( 'change', update );
+
+        copyButton.addEventListener( 'click', copyOutput );
         resetButton.addEventListener( 'click', reset );
-
         output.addEventListener( 'focus', function() {
             output.select();
-        });
+        } );
 
         initIconPickers();
         toggleGroups();
         update();
+    }
+
+    /* -------------------------------------------------
+       3. Boot
+       ------------------------------------------------- */
+    function init() {
+        initTabs();
+        initGenerator();
     }
 
     if ( 'loading' === document.readyState ) {
